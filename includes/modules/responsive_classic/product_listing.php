@@ -333,10 +333,18 @@ case 'PRODUCT_LIST_NAME':
         $details .= '<div class="product-quantity"><strong>' . (int)$listing_quantity . ' Units in Stock</strong></div>';
     }
 
-    // Manufacturer
-    if (defined('PRODUCT_LIST_MANUFACTURER') && PRODUCT_LIST_MANUFACTURER && !empty($listing_mfg_name)) {
-        $details .= '<div class="product-manufacturer"><strong>Manufactured by:</strong> <a href="' . $listing_mfg_link . '">' . $listing_mfg_name . '</a></div>';
-    }
+   // Manufacturer
+if (defined('PRODUCT_LIST_MANUFACTURER') && PRODUCT_LIST_MANUFACTURER && !empty($listing_mfg_name)) {
+    $details .= '<div class="product-manufacturer"><strong>Manufactured by:</strong> <a href="' . $listing_mfg_link . '">' . $listing_mfg_name . '</a></div>';
+}
+
+// Separate product specifications container
+if ($details !== '') {
+    $lc_text .= '<div class="product-list-specs">' . $details . '</div>';
+}
+
+$details = '';
+
 
     
 // Base Price
@@ -355,9 +363,18 @@ if (defined('PRODUCT_LIST_PRICE') && PRODUCT_LIST_PRICE) {
     // If images found
     if (!empty($matches[0])) {
 
-        $extra_images = '<div class="free-shipping-icon">';
-        $extra_images .= implode('', $matches[0]);
-        $extra_images .= '</div>';
+     $extra_images = '<div class="free-shipping-icon">';
+$extra_images .= implode('', $matches[0]);
+
+// Call for Price link
+if (!empty($record['product_is_call'])) {
+    $extra_images .= '<a href="' . zen_href_link(
+        FILENAME_ASK_A_QUESTION,
+        'pID=' . (int)$record['products_id'] . '&cfp=true'
+    ) . '">Call for price</a>';
+}
+
+$extra_images .= '</div>';
 
         // Remove images + preceding <br>
         $listing_price = preg_replace(
@@ -380,8 +397,10 @@ if (defined('PRODUCT_LIST_PRICE') && PRODUCT_LIST_PRICE) {
     $details .= '<div class="product-base-price">' . $listing_price . '</div>';
 }
  
-$lc_text .= '<div class="productDetailslistings">' . $details . '</div>';
+$lc_text .= '<div class="productDetailslistings">';
+$lc_text .= $details;
 $lc_text .= $extra_images;
+$lc_text .= '</div>';
 
 // OUTSIDE productDetailslistings
  
@@ -407,7 +426,19 @@ $lc_text .= '</div>'; // end product-container
     $lc_text .= $listing_price;
     $lc_text .= '</div>';
 
-    $lc_text .= zen_get_buy_now_button($record['products_id'], $lc_button, $more_info_button);
+  if (
+    !empty($record['product_is_call']) &&
+    in_array('PRODUCT_LIST_NAME', $column_list, true) &&
+    stripos($listing_price, 'call_for_prices.png') !== false
+) {
+    $lc_text .= $more_info_button;
+} else {
+    $lc_text .= zen_get_buy_now_button(
+        $record['products_id'],
+        $lc_button,
+        $more_info_button
+    );
+}
 
     // Quantity/min units wrapper
     $lc_text .= '<div class="min-units2">';

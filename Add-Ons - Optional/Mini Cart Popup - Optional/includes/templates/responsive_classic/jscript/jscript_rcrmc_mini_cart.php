@@ -62,6 +62,8 @@ $rcrmcShow = $rcrmcPrevious !== null
             'product_info',
             'document_product_info',
             'product_music_info',
+            'product_reviews',
+            'product_reviews_info',
             'index',
             'products_all',
             'products_new',
@@ -1687,23 +1689,75 @@ continueButton.addEventListener('click', function (event) {
         }
     }
 
-    document.addEventListener('click', function (event) {
-        const link = event.target.closest('a[href]');
-        if (!link || !link.closest('.cart-add') || event.defaultPrevented ||
-            event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
-            link.target === '_blank' || link.hasAttribute('download')) return;
-        let url;
-        try { url = new URL(link.href, location.href); } catch (error) { return; }
-        if (url.origin !== location.origin || url.searchParams.get('action') !== 'buy_now') return;
-        const productId = url.searchParams.get('products_id');
-        if (!productId || !/^\d+$/.test(productId)) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        const fields = new URLSearchParams();
-        fields.set('products_id', productId);
-        fields.set('mode', 'buy_now');
-        ajaxAdd(fields, link);
-    }, true);
+document.addEventListener('click', function (event) {
+
+    const link = event.target.closest('a[href]');
+
+    if (!link) return;
+
+    // Support both product review pages.
+    const isReviewPage = (
+        currentMainPage === 'product_reviews' ||
+        currentMainPage === 'product_reviews_info' ||
+        document.body.id === 'productreviewsBody' ||
+        document.body.id === 'productreviewsinfoBody'
+    );
+
+    // Normal cart links and review Add to Cart links.
+    const isCartLink = (
+        link.closest('.cart-add') ||
+        (
+            isReviewPage &&
+            link.querySelector('.button_in_cart')
+        )
+    );
+
+    if (
+        !isCartLink ||
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.shiftKey ||
+        link.target === '_blank' ||
+        link.hasAttribute('download')
+    ) {
+        return;
+    }
+
+    let url;
+
+    try {
+        url = new URL(link.href, location.href);
+    } catch (error) {
+        return;
+    }
+
+    if (
+        url.origin !== location.origin ||
+        url.searchParams.get('action') !== 'buy_now'
+    ) {
+        return;
+    }
+
+    const productId = url.searchParams.get('products_id');
+
+    if (!productId || !/^\d+$/.test(productId)) {
+        return;
+    }
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const fields = new URLSearchParams();
+
+    fields.set('products_id', productId);
+    fields.set('mode', 'buy_now');
+
+    ajaxAdd(fields, link);
+
+}, true);
 
     document.addEventListener('submit', function (event) {
         const form = event.target;

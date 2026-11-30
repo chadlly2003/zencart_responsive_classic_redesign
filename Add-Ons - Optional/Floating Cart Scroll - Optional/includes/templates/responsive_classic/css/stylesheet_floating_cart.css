@@ -47,6 +47,7 @@
      flex: 1;
      min-width: 0;
      gap: 4px;
+     align-items: flex-start;
 }
 /* PRODUCT NAME */
  #floatingCartBar .floating-cart-name {
@@ -204,4 +205,3 @@
  #productAttributes {
      scroll-margin-top: 100px;
 }
- 

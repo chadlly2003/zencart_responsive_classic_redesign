@@ -2218,10 +2218,6 @@
      background: #ffffff;
      border: 1px solid #ffd700;
 }
- #productreviewsinfoBody .productBasePrice {
-     text-align: center;
-     margin-bottom: 0;
-}
  #navEZPageNextPrev {
      display: grid;
      grid-template-rows: 1fr;
@@ -2357,13 +2353,6 @@
      display: grid;
      gap: 1rem;
      text-align: center;
-}
- #productreviewsBody .productBasePrice {
-     margin-bottom: 0;
-     text-align: center;
-}
- #productreviewsBody .productPriceDiscount, #productreviewsBody h2 {
-     margin-bottom: 0;
 }
  .productReviewsDefaultPrice {
      text-align: center;
@@ -2542,7 +2531,7 @@
  #reviewsInfoDefaultProductImage img {
      margin-bottom: 0;
 }
- #productreviewsinfoBody .productPriceDiscount, #productreviewsinfoBody h2 {
+ .realign_spacer2 .productPriceDiscount, .realign_spacer2 h2 {
      margin-bottom: 0;
 }
  #cartAdd a {
@@ -4173,7 +4162,7 @@
      #productreviewsinfoBody .qmin, #productreviewsinfoBody .qunit, #productreviewsinfoBody .qmax, #productreviewsinfoBody .qmix {
          margin-top: 0;
     }
-     #productreviewsBody .productBasePrice, #productreviewsinfoBody .productBasePrice, .productReviewsDefaultPrice {
+     .productReviewsDefaultPrice {
          text-align: right;
     }
      #productReviewsDefaultPrice, #reviewsInfoDefaultPrice {

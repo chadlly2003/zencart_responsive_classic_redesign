@@ -993,7 +993,7 @@
      color: #000000;
 }
 /* removes white background from img */
- .rblockelements img, .productListing-even img, #cartContentsDisplay .rowOdd img {
+ .rblockelements img, .productListing-even img, .productListing-even img {
      mix-blend-mode: multiply;
      margin: auto;
 }

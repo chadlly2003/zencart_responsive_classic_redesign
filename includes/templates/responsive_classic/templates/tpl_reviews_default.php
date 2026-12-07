@@ -9,16 +9,6 @@
  */
 ?>
 
-
-<script>
-  $(function() {
-    $(document).ready(function() {
-      $('.grids').matchHeight();
-    });
-  });
-</script>
-
-
 <div class="centerColumn" id="reviewsDefault">
 
 <h1 id="reviewsDefaultHeading"><?php echo HEADING_TITLE ?></h1>

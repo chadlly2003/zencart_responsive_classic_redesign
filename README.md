@@ -12,9 +12,26 @@ This demo highlights the Zen Cart platform with the newly updated Responsive Cla
 
 •	Updated Template: A modernized version of the classic Zen Cart template, offering improved performance, aesthetics, and user interface enhancements.
 
-•  One Page Checkout CSS File - Optional:  The CSS file is specifically tailored to integrate smoothly with the One Page Checkout feature, ensuring a consistent design and layout throughout the checkout process.      This enhances both the visual consistency and overall user experience..
+<strong>Note: All of these features can be viewed and tested at www.zencartdemo.com.</strong>
 
-•  Image Gallery - Optional: Fully featured image gallery with thumbnails, drag/swipe scrolling, infinite looping, arrows, and a modal lightbox
+<strong>Optional Features</strong>
+
+• Back to Top Button: Provides a convenient way for customers to quickly return to the top of the page.
+
+• Floating Cart Scroll: Displays a floating Add to Cart bar when scrolling down the product page, keeping purchasing options easily accessible.
+
+• Image Gallery: A fully featured product image gallery with thumbnail navigation, drag and swipe scrolling, infinite looping, navigation arrows, and a modal lightbox.
+
+• Mini Cart Popup: Displays an interactive shopping cart popup when a product is added, allowing customers to adjust quantities, remove items, or proceed to checkout without leaving the current page.
+
+• Mobile Cart Swipe Delete: Allows mobile customers to easily remove products from their shopping cart using a simple swipe gesture.
+
+<strong>Additional Optional Downloads</strong>
+
+• Updated Demo Images: Download updated_demo_image.zip for additional demo image assets.
+
+• One Page Checkout CSS: An optional stylesheet designed to integrate the One Page Checkout plugin seamlessly with the template's existing design and styling.
+
 
 <strong>Demo & Documentation</strong>
 

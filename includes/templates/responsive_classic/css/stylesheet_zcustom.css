@@ -3812,7 +3812,7 @@
      width: 100%;
 }
 /* Match form controls to the website font family */
-input, select, textarea, button {
+ input, select, textarea, button {
      font-family: inherit;
 }
 /* EOF small screen give scroll to view */

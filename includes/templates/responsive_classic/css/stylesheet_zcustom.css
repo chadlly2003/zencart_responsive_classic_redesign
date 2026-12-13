@@ -1,6 +1,6 @@
  body {
      margin: 0;
-     font-family: verdana, arial, helvetica, sans-serif;
+     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
      font-size: 12px;
      line-height: 1.5;
      min-height: 100vh;
@@ -125,7 +125,7 @@
      font-size: 10.8px;
 }
  code {
-     font-family: arial, verdana, helvetica, sans-serif;
+     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
      font-size: 12px;
 }
  select {
@@ -3810,6 +3810,10 @@
  #cartContentsDisplay tbody {
      display: table;
      width: 100%;
+}
+/* Match form controls to the website font family */
+input, select, textarea, button {
+     font-family: inherit;
 }
 /* EOF small screen give scroll to view */
 /* Tablet view – product per row */

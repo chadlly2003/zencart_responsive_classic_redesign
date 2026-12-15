@@ -183,7 +183,7 @@ if ($num_products_count > 0) {
             if (!isset($grid_product_classes_matrix)) {
                 // this array is intentionally in reverse order, with largest index first
                 $grid_product_classes_matrix = [
-                    // for responsive_classic the array index here is in 'pixels', because $center_column_width is in pixels. See tpl_main_page.php
+                   // For zen_modern the array index here is in 'pixels', because $center_column_width is in pixels. See tpl_main_page.php
                     '480' => 'row row-clms-1 row-clms-sm-2 row-clms-md-3 row-clms-lg-4 row-clms-xl-6',
                 ];
             }

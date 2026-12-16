@@ -1,186 +1,519 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Zen Cart Template Setup - How To Guide v3</title>
-        <style>
-            body {
-                font-family: "Segoe UI", Arial, sans-serif;
-                line-height: 1.6;
-                color: #333;
-                background: #fafafa;
-                margin: 0;
-                padding: 0;
-            }
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zen Modern V8.4 - Installation & Customization Guide</title>
 
-            h1,
-            h2,
-            h3 {
-                color: #004d80;
-            }
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-            code,
-            pre {
-                background: #f5f5f5;
-                border-radius: 4px;
-                padding: 0.5rem;
-                display: block;
-                white-space: pre-wrap;
-                font-family: Consolas, monospace;
-                font-size: 0.95em;
-            }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.7;
+            color: #374151;
+            background: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+        }
 
-            .note,
-            .note_revised {
-                background: #e8f4ff;
-                border-left: 4px solid #007acc;
-                padding: 0.75rem;
-                margin: 1rem 0;
-            }
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 40px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+        }
 
-            ul {
-                margin-left: 1.5rem;
-            }
+        h1,
+        h2,
+        h3 {
+            color: #1f2937;
+            line-height: 1.4;
+        }
 
-            hr {
-                border: none;
-                border-top: 1px solid #ccc;
-                margin: 2rem 0;
-            }
+        h1 {
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: -0.8px;
+        }
 
-            .statustext {
-                color: #006400;
-                font-size: 1.5rem;
-            }
+        h2 {
+            font-size: 23px;
+            font-weight: 600;
+            margin-top: 30px;
+        }
 
-            .welcome_note {
-                background: #fff8dc;
-                padding-top: 0.5rem;
-                padding-bottom: 0.5rem;
-                margin: auto;
-                margin-bottom: auto;
-                margin-bottom: 0.5rem;
-                border-radius: 5px;
-                text-align: center;
-                padding-left: 15px;
-                padding-right: 15px;
-                display: block;
-            }
+        h3 {
+            font-size: 17px;
+            font-weight: 600;
+        }
 
+        p {
+            margin: 12px 0;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+            background: #f1f5f9;
+            padding: 3px 6px;
+            border-radius: 4px;
+            overflow-wrap: anywhere;
+        }
+
+        pre {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 18px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+        }
+
+        .file-path {
+            display: block;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        .note {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .notice-warning {
+            background: #fffbeb;
+            border-left: 4px solid #d97706;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .welcome_note {
+            background: #1f2937;
+            color: #fff;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .welcome_note a {
+            color: #bfdbfe;
+        }
+
+        .template-header {
+            margin-bottom: 30px;
+        }
+
+        .template-header p {
+            color: #64748b;
+        }
+
+        .version {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        ul,
+        ol {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+            margin: 35px 0;
+        }
+
+        .statustext {
+            color: #15803d;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 767px) {
             .container {
-                padding-left: 1rem;
-                padding-right: 1rem;
+                margin: 15px;
+                padding: 20px;
             }
-        </style>
-    </head>
-    <body>
-        <div class="welcome_note">
-            Welcome to Zencart check out the getting started guide at
-            <a href="https://docs.zen-cart.com/user/" target="_blank" class="welcome_link" rel="noopener">
-                doc.zencart.com</a
-            >
-        </div>
-        <div class="container">
-            <img
-                src="https://www.zencartdemo.com/includes/templates/responsive_classic/images/logo.gif"
-                title="Powered by Zen Cart :: The Art of E-Commerce"
-                alt="(image for) Powered by Zen Cart :: The Art of E-Commerce"
-                width="248"
-                height="61"
-            />
-            <br />
-            <br />
-            <div class="notice notice-warning">
-                <strong>⚠️ Before You Begin:</strong> If you have made any custom changes to your existing template
-                files, please make a backup <strong>before replacing or removing any files</strong>. This will allow you
-                to restore your customizations if needed.
-            </div>
-            <h1>Getting Started with the Responsive Classic Redesign Template</h1>
-            <ol>
-                <li>
-                    <strong>Clone or Download the Project:</strong> Clone or download the demo files from this
-                    repository to your local machine.
-                </li>
-                <br />
-                <strong>Step A - Remove The Following Folders From Your Website</strong>
-                <br />
-                <code>includes\templates\responsive_classic\jscript\</code>
-                <code>includes\templates\responsive_classic\css\</code>
-                <br />
-                <strong>Step B - Remove the following Template From Your Website</strong>
-                <br />
-                <code>includes\templates\responsive_classic\templates\tpl_modules_mobile_menu.php</code>
-                <hr />
-                <li>
-                    <strong>Upload Files to Your Server:</strong> Extract the downloaded files and upload the 'images'
-                    and 'includes' folder to your web server. <br />
-                    - <em>Optional:</em> You can also download the 'updated_demo_image.zip' for additional image assets.
-                    <br />
-                    - <em>Optional:</em> Add the CSS file when using the One Page Checkout plugin to match site styling.
-                    <br />
-                    - <em>Optional:</em> Fully featured image gallery with thumbnails, drag/swipe scrolling, infinite
-                    looping, arrows, and a modal lightbox
-                </li>
-                <li>
-                    <strong>Activate the Template:</strong> Log in to Zen Cart and navigate to
-                    <strong>Tools &gt; Template Section</strong>.
-                </li>
-                <li>Activate the <strong>responsive_classic</strong> template.</li>
-            </ol>
-            <hr />
-            <strong>
-                <span class="statustext">Template Setup Complete!</span>
-            </strong>
-            <h1>Making Changes to Template</h1>
 
- <h2>Columns per Row – What It Does</h2>
-      <p>
-        <strong>Description:</strong> The Admin Columns per Row setting controls how many items are shown in each row in the product or category view.
-      </p>
-      <p>
-        <strong>Location:</strong>
-        <code>Admin &gt; Configuration &gt; Product Listing &gt; Columns per Row</code>
-      </p>
-      <div class="note">
-        <strong>Note:</strong> Any change to the column count must be reflected in your CSS to maintain proper layout alignment. <br />
-        <strong>The default template is already optimized for 1 or 3 columns, so no additional CSS changes are required.</strong>
-      </div>
-      <h3>Example CSS</h3>
-     If Columns per Row is set to more than 3, make sure it matches the Desktop view.</p>
-      <p>
-        <strong>path</strong>
-        <code>includes/templates/responsive_classic/css/stylesheet_zcustom.css</code>
-      </p>
-      <pre><code>/* Desktop view – product per row */
- @media (min-width: 768px) 
-     div:has(> .rblockelements) {
-         grid-template-columns: repeat(3, 1fr); /* Default template is already optimized for 1 or 3 columns */
-    }
-</code></pre>
+            h1 {
+                font-size: 25px;
+            }
 
+            h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
 
-           
-            <h2>Change Position of Navigation Items</h2>
+<body>
+
+    <div class="welcome_note">
+        Welcome to Zen Cart.
+        Explore the
+        <a href="https://docs.zen-cart.com/user/"
+           target="_blank"
+           rel="noopener">
+            official getting started guide
+        </a>.
+    </div>
+
+    <main class="container">
+
+        <header class="template-header">
+            <span class="version">Version 8.4</span>
+
+            <h1>Zen Modern</h1>
+
             <p>
-                The top navbar has a class <strong>.nav_spacer</strong> which is a flex container. You can use the
-                <strong>order</strong> style to move items within that container.
+                Installation &amp; Customization Guide
             </p>
-            <h3>To move the hamburger menu to the right:</h3>
-            <pre><code>.nav_spacer .row {
+
+            <p>
+                A modern, responsive storefront template designed to
+                provide a clean, intuitive, and engaging shopping
+                experience across desktop, tablet, and mobile devices.
+            </p>
+
+            <p>
+                <a href="https://www.zencartdemo.com/"
+                   target="_blank"
+                   rel="noopener">
+                    View Live Demo
+                </a>
+            </p>
+        </header>
+
+        <div class="notice-warning">
+            <strong>Before You Begin:</strong>
+
+            Before installing or updating Zen Modern, create a complete
+            backup of your website files and database, especially if
+            you have made custom modifications.
+        </div>
+
+        <h2>Getting Started</h2>
+
+        <p>
+            Zen Modern is an independent Zen Cart template that installs
+            into its own template directory without replacing the
+            original Responsive Classic template.
+        </p>
+
+        <div class="note">
+            <strong>Important:</strong>
+
+            There is no need to delete or modify any original Zen Cart
+            template files or directories before installing Zen Modern.
+        </div>
+
+        <h2>Installation Instructions</h2>
+
+        <ol>
+            <li>
+                <strong>Download the Template</strong>
+
+                <p>
+                    Download the latest Zen Modern release from the
+                    GitHub repository and extract the files to your
+                    local computer.
+                </p>
+            </li>
+
+            <li>
+                <strong>Upload the Template Files</strong>
+
+                <p>
+                    Upload the extracted <code>images</code> and
+                    <code>includes</code> folders to the root directory
+                    of your Zen Cart installation, maintaining the
+                    existing directory structure.
+                </p>
+
+                <p>The main template directory is:</p>
+
+                <code class="file-path">
+                    includes/templates/zen_modern/
+                </code>
+            </li>
+
+            <li>
+                <strong>Activate the Template</strong>
+
+                <p>
+                    Log in to your Zen Cart Admin and navigate to:
+                </p>
+
+                <code class="file-path">
+                    Tools &gt; Template Selection
+                </code>
+
+                <p>
+                    Select and activate the
+                    <strong>Zen Modern</strong> template.
+                </p>
+            </li>
+
+            <li>
+                <strong>Configure Layout Boxes</strong>
+
+                <p>Navigate to:</p>
+
+                <code class="file-path">
+                    Tools &gt; Layout Boxes Controller
+                </code>
+
+                <p>
+                    Configure your preferred sideboxes and layout
+                    settings for Zen Modern.
+                </p>
+            </li>
+
+            <li>
+                <strong>Test Your Website</strong>
+
+                <p>
+                    Clear your browser and website cache, if applicable,
+                    and review your storefront across desktop, tablet,
+                    and mobile devices.
+                </p>
+
+                <p>
+                    Verify that navigation, product listings, product
+                    pages, shopping cart, and checkout are functioning
+                    correctly.
+                </p>
+            </li>
+        </ol>
+
+        <p class="statustext">Template Setup Complete!</p>
+
+        <hr />
+
+        <h2>Optional Features</h2>
+
+        <p>
+            Zen Modern can be enhanced with the following optional
+            features. Each feature can be installed individually
+            according to your store's requirements.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Back to Top Button:</strong>
+                Allows customers to quickly return to the top
+                of the page.
+            </li>
+
+            <li>
+                <strong>Floating Cart Scroll:</strong>
+                Displays a floating Add to Cart bar while customers
+                scroll through a product page.
+            </li>
+
+            <li>
+                <strong>Image Gallery:</strong>
+                An enhanced product image gallery featuring thumbnail
+                navigation, drag and swipe scrolling, infinite looping,
+                navigation arrows, and a modal lightbox.
+            </li>
+
+            <li>
+                <strong>Mini Cart Popup:</strong>
+                Displays an interactive shopping cart popup when a
+                product is added, allowing customers to adjust
+                quantities, remove items, or proceed to checkout.
+            </li>
+
+            <li>
+                <strong>Mobile Cart Swipe Delete:</strong>
+                Allows customers to remove products from their shopping
+                cart using a simple swipe gesture on mobile devices.
+            </li>
+
+            <li>
+                <strong>One Page Checkout Integration:</strong>
+                Provides optional template overrides and CSS to
+                integrate the One Page Checkout plugin with the
+                Zen Modern design.
+            </li>
+        </ul>
+
+        <div class="note">
+            All optional features are installed separately and are
+            not required for the standard template to function.
+
+            Follow the individual installation and uninstallation
+            instructions included with each optional package.
+
+            The One Page Checkout plugin must be installed separately
+            before applying its optional template integration.
+        </div>
+
+        <h3>Optional Demo Images</h3>
+
+        <p>
+            Additional image assets used throughout the demonstration
+            website are available as a separate optional download.
+            These images are not required to install Zen Modern.
+        </p>
+
+        <hr />
+
+        <h1>Customizing Zen Modern</h1>
+
+        <p>
+            The following examples explain how to customize selected
+            layout and navigation features within Zen Modern.
+        </p>
+
+        <h2>Columns per Row</h2>
+
+        <p>
+            The Columns per Row setting controls how many items are
+            displayed in each row of supported product and category
+            listings.
+        </p>
+
+        <h3>Admin Configuration</h3>
+
+        <code class="file-path">
+            Admin &gt; Configuration &gt; Product Listing &gt; Columns per Row
+        </code>
+
+        <div class="note">
+            <strong>Note:</strong>
+
+            Zen Modern is designed for the default one-column or
+            three-column layouts.
+
+            If you change the number of columns, you may also need
+            to adjust the corresponding CSS grid settings to maintain
+            proper layout alignment.
+        </div>
+
+        <h3>CSS File Location</h3>
+
+        <code class="file-path">
+            includes/templates/zen_modern/css/stylesheet_zcustom.css
+        </code>
+
+        <h3>Example: Three Columns</h3>
+
+        <pre><code>/* Product listing columns */
+@media (min-width: 768px) {
+    div:has(> .rblockelements) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}</code></pre>
+
+        <h3>Example: Four Columns</h3>
+
+        <pre><code>/* Product listing columns */
+@media (min-width: 768px) {
+    div:has(> .rblockelements) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}</code></pre>
+
+        <p>
+            Adjust the number inside the <code>repeat()</code> function
+            to match your preferred column configuration.
+        </p>
+
+        <hr />
+
+        <h2>Change the Position of Navigation Items</h2>
+
+        <p>
+            The top navigation uses the <code>.nav_spacer</code>
+            class as a flex container.
+        </p>
+
+        <p>
+            The CSS <code>order</code> property allows you to change
+            the visual position of items within the flex container
+            without modifying the HTML structure.
+        </p>
+
+        <h3>Move the Hamburger Menu to the Right</h3>
+
+        <pre><code>.nav_spacer .row {
     order: 5;
 }</code></pre>
-            <h3>To move the search menu to the right:</h3>
-            <pre><code>.nav_spacer .search_box {
+
+        <h3>Move the Search Box to the Right</h3>
+
+        <pre><code>.nav_spacer .search_box {
     order: 4;
 }</code></pre>
-            <hr />
-            <h2>Display the Sidebar on the Right Side</h2>
-            <p>
-                <strong>File path:</strong> includes/templates/responsive_classic/css/stylesheet_custom_navigation.css
-            </p>
-            <h3>Find:</h3>
-            <pre><code>.sidebar {
+
+        <div class="note">
+            The order values are relative to the other items in the
+            flex container. Adjust these values as needed to achieve
+            your preferred navigation layout.
+
+            CSS ordering changes the visual position but does not
+            change the underlying keyboard navigation order.
+        </div>
+
+        <hr />
+
+        <h2>Display the Navigation Sidebar on the Right</h2>
+
+        <p>
+            By default, the navigation sidebar opens from the left
+            side of the screen. You can change its position using CSS.
+        </p>
+
+        <h3>CSS File Location</h3>
+
+        <code class="file-path">
+            includes/templates/zen_modern/css/stylesheet_custom_navigation.css
+        </code>
+
+        <h3>Step 1 – Locate the Following CSS</h3>
+
+        <pre><code>.sidebar {
     position: fixed;
     top: 0;
     bottom: 0;
@@ -189,20 +522,217 @@
     background-color: #fff;
     transition: transform 0.3s ease-out;
 }</code></pre>
-            <strong>Remove:</strong>
-            <code>left: 0;</code>
-            <strong>Replace with</strong>
-            <code>right: 0;</code>
-            <h3>Then find:</h3>
-            <pre><code>.sidebar.is-hidden {
+
+        <h3>Step 2 – Replace the Left Position</h3>
+
+        <p>Remove:</p>
+
+        <pre><code>left: 0;</code></pre>
+
+        <p>Replace with:</p>
+
+        <pre><code>right: 0;</code></pre>
+
+        <h3>Step 3 – Update the Sidebar Animation</h3>
+
+        <p>Find:</p>
+
+        <pre><code>.sidebar.is-hidden {
     transform: translateX(-300px);
 }</code></pre>
-            <p>
-                <strong>Change to:</strong>
-            </p>
-            <pre><code>.sidebar.is-hidden {
+
+        <p>Replace with:</p>
+
+        <pre><code>.sidebar.is-hidden {
     transform: translateX(300px);
 }</code></pre>
+
+        <p>
+            Save your changes and clear your browser cache.
+            The navigation sidebar should now open from the right
+            side of the screen.
+        </p>
+
+        <hr />
+
+        <h2>Managing Custom CSS</h2>
+
+        <p>
+            Where practical, place your personal CSS customizations
+            in a separate stylesheet to make future template updates
+            easier.
+        </p>
+
+        <p>For example:</p>
+
+        <code class="file-path">
+            includes/templates/zen_modern/css/stylesheet_zz_custom.css
+        </code>
+
+        <p>
+            This helps keep your personal styling changes separate
+            from the original template stylesheets.
+        </p>
+
+        <div class="note">
+            Always back up your custom styles before updating
+            Zen Modern. Some customizations may require additional
+            adjustments when upgrading to a newer version.
         </div>
-    </body>
+
+        <hr />
+
+        <h2>Updating Zen Modern</h2>
+
+        <ol>
+            <li>Back up your website files and database.</li>
+
+            <li>Download the latest Zen Modern release.</li>
+
+            <li>Review any version-specific release notes.</li>
+
+            <li>
+                Upload the updated template files while maintaining
+                the existing directory structure.
+            </li>
+
+            <li>Restore or reapply your personal customizations.</li>
+
+            <li>Update optional features separately, if applicable.</li>
+
+            <li>Test your storefront before completing the update.</li>
+        </ol>
+
+        <hr />
+
+        <h2>Uninstallation Instructions</h2>
+
+        <ol>
+            <li>
+                Log in to your Zen Cart Admin.
+            </li>
+
+            <li>
+                Navigate to
+                <strong>Tools &gt; Template Selection</strong>.
+            </li>
+
+            <li>
+                Activate another installed template, such as
+                Responsive Classic.
+            </li>
+
+            <li>
+                Uninstall any optional Zen Modern features using
+                their individual uninstallation instructions.
+            </li>
+
+            <li>
+                Remove the Zen Modern-specific directories supplied
+                with the installation package.
+
+                <code class="file-path">
+                    includes/templates/zen_modern/
+                </code>
+
+                <code class="file-path">
+                    includes/modules/zen_modern/
+                </code>
+
+                <code class="file-path">
+                    includes/languages/english/html_includes/zen_modern/
+                </code>
+            </li>
+
+            <li>
+                Remove any remaining Zen Modern-specific files
+                and image assets supplied with the template,
+                provided they are not used by another template.
+            </li>
+        </ol>
+
+        <div class="notice-warning">
+            <strong>Important:</strong>
+
+            Do not remove original Zen Cart files or directories.
+            Only remove files specifically supplied with Zen Modern
+            and its optional features.
+        </div>
+
+        <p>
+            No database schema changes are required to install
+            Zen Modern. Template-specific layout settings may
+            remain in the database after uninstallation.
+        </p>
+
+        <hr />
+
+        <h2>Documentation &amp; Support</h2>
+
+        <ul>
+            <li>
+                <strong>Live Demo:</strong>
+                <a href="https://www.zencartdemo.com/"
+                   target="_blank"
+                   rel="noopener">
+                    www.zencartdemo.com
+                </a>
+            </li>
+
+            <li>
+                <strong>Official Zen Cart Documentation:</strong>
+                <a href="https://docs.zen-cart.com/"
+                   target="_blank"
+                   rel="noopener">
+                    docs.zen-cart.com
+                </a>
+            </li>
+
+            <li>
+                <strong>Community Support:</strong>
+                <a href="https://www.zen-cart.com/showthread.php?230683-Responsive-Classic-Redesign-Support-thread"
+                   target="_blank"
+                   rel="noopener">
+                    Zen Cart Support Thread
+                </a>
+            </li>
+        </ul>
+
+        <hr />
+
+        <h2>Author &amp; Acknowledgments</h2>
+
+        <p>
+            <strong>Template:</strong> Zen Modern<br />
+            <strong>Version:</strong> 8.4<br />
+            <strong>Author:</strong> Chadlly2003<br />
+            <strong>jQuery:</strong> 3.7.1
+        </p>
+
+        <p>
+            Zen Modern was originally developed from the
+            Responsive Classic template.
+        </p>
+
+        <p>
+            Special thanks to the Zen Cart Development Team,
+            Picaflor Azul, dbltoe, and the Zen Cart community
+            for their contributions, feedback, and continued support.
+        </p>
+
+        <footer class="footer">
+            <hr />
+
+            <strong>Zen Modern V8.4</strong>
+
+            <p>
+                A modern, responsive shopping experience for Zen Cart.
+            </p>
+
+            <p>Powered by Zen Cart — The Art of E-Commerce.</p>
+        </footer>
+
+    </main>
+
+</body>
 </html>

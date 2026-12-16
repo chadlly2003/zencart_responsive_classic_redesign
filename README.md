@@ -1,4 +1,4 @@
-# Zen Modern V8.3 – Responsive Zen Cart Template
+# Zen Modern V8.4 – Responsive Zen Cart Template
 
 Zen Modern is a modern, responsive storefront template for Zen Cart, designed to deliver a clean, intuitive, and engaging shopping experience across desktop, tablet, and mobile devices.
 

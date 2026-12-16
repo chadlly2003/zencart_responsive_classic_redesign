@@ -1739,12 +1739,48 @@ continueButton.addEventListener('click', function (event) {
         return false;
     }
 
+    // Show immediate, accessible feedback without claiming the product is added.
+    // Confirmed cart items, quantities and totals still come from Zen Cart.
+    function showPendingCart(previousPanel) {
+        const pending = document.createElement('div');
+        pending.id = 'rcrmc-mini-cart-pending';
+        pending.setAttribute('role', 'status');
+        pending.setAttribute('aria-live', 'polite');
+
+        const spinner = document.createElement('span');
+        spinner.className = 'rcrmc-pending-spinner';
+        spinner.setAttribute('aria-hidden', 'true');
+
+        const message = document.createElement('strong');
+        message.textContent = 'Adding to your cart…';
+        pending.append(spinner, message);
+
+        const wasHidden = previousPanel ? previousPanel.hidden : false;
+        if (previousPanel) previousPanel.hidden = true;
+        document.body.appendChild(pending);
+
+        return function () {
+            pending.remove();
+            if (previousPanel && previousPanel.isConnected) {
+                previousPanel.hidden = wasHidden;
+            }
+        };
+    }
+
     async function ajaxAdd(fields, trigger) {
         if (addInProgress) return;
+        const previousPanel = document.getElementById('rcrmc-mini-cart');
+        if (previousPanel?.dataset.updating === '1') {
+            ajaxErrorNear(trigger, 'Please wait for your cart to finish updating.');
+            return;
+        }
         addInProgress = true;
+        let clearPending = null;
         try { sessionStorage.removeItem(rcrScrollKey); } catch (error) {}
         trigger.setAttribute('aria-busy', 'true');
         try {
+            document.querySelectorAll('.rcrmc-ajax-add-error').forEach(node => node.remove());
+            clearPending = showPendingCart(previousPanel);
             const summaryUrl = new URL(data.stateUrl, location.href);
             summaryUrl.searchParams.set('summary', '1');
             const beforeResponse = await fetch(summaryUrl.href, {
@@ -1799,12 +1835,15 @@ continueButton.addEventListener('click', function (event) {
             document.dispatchEvent(new CustomEvent('rcrmc:cart-updated', {
                 detail: { count: state.count, subtotal: state.subtotal }
             }));
+            clearPending();
+            clearPending = null;
             init();
             if (messages.length) ajaxErrorNear(trigger, messages.join(' '));
         } catch (error) {
             ajaxErrorNear(trigger, error.message || 'Unable to add to cart. Please try again.');
             console.error('RCR Mini Cart AJAX add:', error);
         } finally {
+            if (clearPending) clearPending();
             addInProgress = false;
             trigger.removeAttribute('aria-busy');
         }

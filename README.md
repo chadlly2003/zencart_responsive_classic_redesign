@@ -102,7 +102,18 @@ Do not delete or replace the original Zen Cart template directories.
 
 ### Step 4 – Configure Layout Boxes
 
-On Zen Cart 2.x, first activation initializes the recommended sidebox settings if no Zen Modern layout rows exist. Existing settings are preserved. Optional or missing sidebox modules are skipped. Navigate to **Tools > Layout Boxes Controller** to verify or customize the layout. If settings were already created by Zen Cart, configure them there manually. Automatic initialization is not supported by the Zen Cart 3.0 Template Init mechanism.
+To apply the recommended Zen Modern demo sidebox layout:
+
+1. Navigate to **Tools > Layout Boxes Controller** after activating Zen Modern. Make sure the Zen Modern sideboxes are listed before continuing.
+2. Back up your database.
+3. Navigate to **Tools > Install SQL Patches** and upload `installation/zen_modern_sideboxes.sql` from the extracted package.
+4. Return to **Tools > Layout Boxes Controller** to verify and customize the layout.
+
+This optional SQL patch updates only the listed sideboxes already registered for Zen Modern, including their enabled status, position and sort order (including single-column settings). Unregistered sideboxes are skipped, and other templates and unlisted sideboxes are unchanged. Running the patch again resets the listed Zen Modern sideboxes to the recommended values, so do not run it during an upgrade if you want to retain your custom layout.
+
+The patch does not use Template Init. It is designed for Zen Cart 2.x and 3.0 installations that retain the same layout boxes database columns; Zen Cart 3.0 compatibility still needs to be verified on a test installation. If the SQL patch tool is unavailable, use phpMyAdmin and adjust the table name for your database prefix. If the schema differs, configure the layout manually instead.
+
+If you prefer your own sidebox layout, skip the SQL patch and configure it directly through the Layout Boxes Controller.
 
 ### Step 5 – Configure the No Image Placeholder (Optional)
 
@@ -168,7 +179,7 @@ Always back up your customizations before updating the template.
 
 1. Back up your existing website files and database.
 2. Download and extract the latest Zen Modern release.
-3. Review the release notes for any version-specific instructions.
+3. Review the release notes for any version-specific instructions. If present from an earlier release, delete `includes/templates/zen_modern/template_init.php`. Do not run the sidebox SQL patch during an upgrade unless you want to restore the recommended layout.
 4. Upload the updated template files, maintaining the existing directory structure.
 5. Reapply any personal customizations as necessary.
 6. Update optional features separately, where applicable.

@@ -120,6 +120,28 @@ Verify that product listings, product pages, shopping cart, checkout, navigation
 
 ---
 
+## Optional No Image Placeholder
+
+Zen Modern includes a custom placeholder image for products
+that do not have an assigned product image.
+
+To use the custom placeholder:
+
+1. Log in to your Zen Cart Admin.
+2. Navigate to **Configuration > Images**.
+3. Locate **Product Image - No Image**.
+4. Change the filename from `no_picture.gif` to
+   `rcr_no_picture.gif`.
+5. Save your changes.
+
+The custom image is located at:
+
+`images/rcr_no_picture.gif`
+
+This adjustment is entirely optional. The original Zen Cart
+placeholder image remains unchanged.
+---
+
 ## Updating Zen Modern
 
 1. Back up your existing website files and database.

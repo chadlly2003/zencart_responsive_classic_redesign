@@ -178,11 +178,10 @@ Always back up your customizations before updating the template.
 
 1. Back up your existing website files and database.
 2. Download and extract the latest Zen Modern release.
-3. Review the release notes for any version-specific instructions. If present from an earlier release, delete `includes/templates/zen_modern/template_init.php`. Do not run the sidebox SQL patch during an upgrade unless you want to restore the recommended layout.
-4. Upload the updated template files, maintaining the existing directory structure.
-5. Reapply any personal customizations as necessary.
-6. Update optional features separately, where applicable.
-7. Test your website before making the updated template available to customers.
+3. Upload the updated template files, maintaining the existing directory structure.
+4. Reapply any personal customizations as necessary.
+5. Update optional features separately, where applicable.
+6. Test your website before making the updated template available to customers.
 
 ---
 

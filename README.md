@@ -102,7 +102,7 @@ Do not delete or replace the original Zen Cart template directories.
 
 ### Step 4 – Configure Layout Boxes
 
-Navigate to **Tools > Layout Boxes Controller** and configure your preferred sideboxes and layout settings for Zen Modern.
+On Zen Cart 2.x, first activation initializes the recommended sidebox settings if no Zen Modern layout rows exist. Existing settings are preserved. Optional or missing sidebox modules are skipped. Navigate to **Tools > Layout Boxes Controller** to verify or customize the layout. If settings were already created by Zen Cart, configure them there manually. Automatic initialization is not supported by the Zen Cart 3.0 Template Init mechanism.
 
 ### Step 5 – Configure the No Image Placeholder (Optional)
 

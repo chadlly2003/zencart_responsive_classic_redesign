@@ -303,7 +303,22 @@
                 </code>
 
                 <p>
-                    On Zen Cart 2.x, first activation initializes recommended sidebox settings if no Zen Modern layout rows exist. Existing settings are preserved and missing modules are skipped. Verify or customize the layout here. Zen Cart 3.0 requires manual configuration.
+                    Make sure the Zen Modern sideboxes are listed, then back up your database.
+                    To apply the recommended demo layout, navigate to <strong>Tools &gt; Install SQL Patches</strong>
+                    and upload <code>installation/zen_modern_sideboxes.sql</code> from the extracted package.
+                    Return to the Layout Boxes Controller to verify or customize the layout.
+                </p>
+                <p>
+                    This optional SQL patch updates only listed sideboxes already registered for Zen Modern.
+                    Other templates and unlisted sideboxes are unchanged. Running it again resets those
+                    Zen Modern settings, so skip it if you want to preserve a customized layout.
+                </p>
+                <p>
+                    The patch does not use Template Init. It is designed for Zen Cart 2.x and 3.0 installations
+                    with the same layout boxes database columns; Zen Cart 3.0 still requires testing.
+                    If the SQL patch tool is unavailable, use phpMyAdmin with the correct table prefix.
+                    If the schema differs, configure the layout manually. For upgrades from an earlier release,
+                    delete <code>includes/templates/zen_modern/template_init.php</code> if present.
                 </p>
             </li>
 

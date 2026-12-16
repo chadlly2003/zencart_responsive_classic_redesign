@@ -55,7 +55,6 @@ These enhancements are entirely optional and are not required for the standard t
 - **Zen Cart:** Developed for Zen Cart 2.2.x and 2.3.
 - **PHP:** 8.2–8.5, subject to the requirements of your installed Zen Cart version.
 - **jQuery:** Version 3.7.1, bundled with the template.
-- **Zen Cart 3.0:** Compatibility testing is in progress.
 
 Always verify compatibility with your installed Zen Cart version and any third-party plugins before installing on a production website.
 
@@ -111,7 +110,7 @@ To apply the recommended Zen Modern demo sidebox layout:
 
 This optional SQL patch updates only the listed sideboxes already registered for Zen Modern, including their enabled status, position and sort order (including single-column settings). Unregistered sideboxes are skipped, and other templates and unlisted sideboxes are unchanged. Running the patch again resets the listed Zen Modern sideboxes to the recommended values, so do not run it during an upgrade if you want to retain your custom layout.
 
-The patch does not use Template Init. It is designed for Zen Cart 2.x and 3.0 installations that retain the same layout boxes database columns; Zen Cart 3.0 compatibility still needs to be verified on a test installation. If the SQL patch tool is unavailable, use phpMyAdmin and adjust the table name for your database prefix. If the schema differs, configure the layout manually instead.
+The patch does not use Template Init. It is designed for Zen Cart 2.x and 3.0 installations that retain the same layout boxes database columns. If the SQL patch tool is unavailable, use phpMyAdmin and adjust the table name for your database prefix. If the schema differs, configure the layout manually instead.
 
 If you prefer your own sidebox layout, skip the SQL patch and configure it directly through the Layout Boxes Controller.
 

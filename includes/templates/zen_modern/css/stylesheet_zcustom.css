@@ -1498,8 +1498,8 @@ body {
      align-items: center;
 }
  .itemTitle {
-     font-weight: 600;
-     font-size: 16px;
+     font-weight: normal;
+     font-size: 17px;
      margin: 0;
      width: 100%;
      display: block;
@@ -1810,7 +1810,6 @@ body {
      padding-bottom: 1rem;
      margin-bottom: 3rem;
      padding-top: 1rem;
-     font-size: clamp(24px, 2.4vw, 28px);
      letter-spacing: -0.02em;
 }
  #attribsOptionsText {
@@ -2035,7 +2034,7 @@ body {
  #productPrices {
      line-height: 1.4;
      text-align: left;
-     font-size: 20px;
+     font-size: 18px;
      margin: 10px 0 0;
      font-weight: 400;
      font-variant-numeric: tabular-nums;

@@ -84,7 +84,7 @@ Download the latest Zen Modern release and extract the files to your local compu
 
 ### Step 2 – Upload the Template Files
 
-Upload the extracted `images` and `includes` folders to the root directory of your Zen Cart installation, maintaining the existing directory structure.
+Upload the extracted `includes` folder to the root directory of your Zen Cart installation, maintaining the existing directory structure.
 
 The main template directory is:
 
@@ -114,28 +114,7 @@ The patch does not use Template Init. It is designed for Zen Cart 2.x and 3.0 in
 
 If you prefer your own sidebox layout, skip the SQL patch and configure it directly through the Layout Boxes Controller.
 
-### Step 5 – Configure the No Image Placeholder (Optional)
-
-Zen Modern includes a custom placeholder image for products that do not have an assigned product image.
-
-To use the custom placeholder:
-
-1. Log in to your Zen Cart Admin.
-2. Navigate to **Configuration > Images**.
-3. Locate **Product Image - No Image**, if available in your Zen Cart version.
-4. Make a note of the existing filename.
-5. Change the filename to `rcr_no_picture.gif`.
-6. Save your changes.
-
-The custom placeholder image is located at:
-
-`images/rcr_no_picture.gif`
-
-This adjustment is entirely optional. The original Zen Cart placeholder image, `images/no_picture.gif`, remains unchanged.
-
-**Note:** This configuration applies store-wide and is not exclusive to the Zen Modern template. If you prefer to use the original Zen Cart placeholder, simply skip this step.
-
-### Step 6 – Install Optional Features
+### Step 5 – Install Optional Features
 
 If desired, install any of the optional features or additional downloads listed above.
 
@@ -143,7 +122,7 @@ Follow the individual installation instructions provided with each optional feat
 
 These enhancements are entirely optional and are not required for the standard template to function.
 
-### Step 7 – Test Your Website
+### Step 6 – Test Your Website
 
 Clear your browser and website cache, if applicable, and review your storefront across desktop, tablet, and mobile devices.
 
@@ -191,20 +170,15 @@ Always back up your customizations before updating the template.
 2. Navigate to **Tools > Template Selection**.
 3. Activate another installed template, such as Responsive Classic.
 4. Uninstall any Zen Modern optional features using their individual uninstallation instructions.
-5. If you configured the custom No Image placeholder, navigate to **Configuration > Images > Product Image - No Image** and restore the previous filename, typically `no_picture.gif`.
-6. Remove the following Zen Modern-specific directories:
+5. Remove the following Zen Modern-specific directories:
 
    - `includes/templates/zen_modern/`
    - `includes/modules/zen_modern/`
    - `includes/languages/english/html_includes/zen_modern/`
 
-7. Remove the custom placeholder image, if it is no longer being used:
+6. Remove any remaining Zen Modern-specific files supplied with the installation package, provided they are not used by another template or customization.
 
-   - `images/rcr_no_picture.gif`
-
-8. Remove any remaining Zen Modern-specific files supplied with the installation package, provided they are not used by another template or customization.
-
-9. Clear your browser and website cache, if applicable, and verify that your storefront is functioning correctly.
+7. Clear your browser and website cache, if applicable, and verify that your storefront is functioning correctly.
 
 **Important:** Do not remove original Zen Cart files or directories.
 

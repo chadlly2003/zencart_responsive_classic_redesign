@@ -50,6 +50,15 @@ class zcObserverZenModernSideboxes extends base
             return;
         }
 
+        // Always complete the original sidebox setup first.
+        $this->seedSideboxes($db, $installedPlugins, $template);
+
+        // The image setup must also run when sidebox rows already exist.
+        $this->setupNoImage($db);
+    }
+
+    private function seedSideboxes($db, $installedPlugins, $template)
+    {
         $existing = $db->Execute(
             "SELECT layout_id FROM " . TABLE_LAYOUT_BOXES .
             " WHERE layout_template = 'zen_modern' LIMIT 1"
@@ -126,21 +135,6 @@ class zcObserverZenModernSideboxes extends base
             return;
         }
 
-        // Set the bundled placeholder only during initial setup, and only
-        // when the store still uses Zen Cart's original default picture.
-        // Preserve custom image settings and do not change No Image Status.
-        $imageDir = defined('DIR_FS_CATALOG_IMAGES')
-            ? DIR_FS_CATALOG_IMAGES
-            : DIR_FS_CATALOG . 'images/';
-        if (is_file(rtrim($imageDir, '/\\') . '/no_image.jpg')) {
-            $db->Execute(
-                "UPDATE " . TABLE_CONFIGURATION .
-                " SET configuration_value = 'no_image.jpg', last_modified = NOW()" .
-                " WHERE configuration_key = 'PRODUCTS_IMAGE_NO_IMAGE'" .
-                " AND configuration_value = 'no_picture.gif'"
-            );
-        }
-
         // Insert the initial layout in a single statement, with a second
         // existence check to avoid modifying an already-created layout.
         // TABLE_* constants handle custom database prefixes automatically.
@@ -165,4 +159,29 @@ class zcObserverZenModernSideboxes extends base
                )"
         );
     }
+
+    private function setupNoImage($db)
+    {
+        // Only replace the core default, never a custom placeholder.
+        // The bundled image must be present and readable before changing it.
+        if (!defined('DIR_FS_CATALOG')) {
+            return;
+        }
+
+        $imageDir = defined('DIR_FS_CATALOG_IMAGES')
+            ? DIR_FS_CATALOG_IMAGES
+            : rtrim(DIR_FS_CATALOG, '/\\') . '/images/';
+        $imagePath = rtrim($imageDir, '/\\') . '/no_image.jpg';
+        if (!is_file($imagePath) || !is_readable($imagePath)) {
+            return;
+        }
+
+        $db->Execute(
+            "UPDATE " . TABLE_CONFIGURATION .
+            " SET configuration_value = 'no_image.jpg'" .
+            " WHERE configuration_key = 'PRODUCTS_IMAGE_NO_IMAGE'" .
+            " AND configuration_value = 'no_picture.gif'"
+        );
+    }
+
 }

@@ -225,39 +225,39 @@
      display: block;
      margin-top: 4px;
      font-size: inherit;
-     font-size: 16px;
+     font-size: 18px;
 }
  #rcrmc-mini-cart .productBasePrice, #rcrmc-mini-cart .productSalePrice {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: normal;
 }
  #rcrmc-mini-cart .productSpecialPriceSale {
-     font-size: 16px;
+     font-size: 18px;
 }
  #rcrmc-mini-cart .productSpecialPrice{
-     font-size: 16px;
+     font-size: 18px;
 }
  #rcrmc-mini-cart .normalprice {
-     font-size: 16px;
+     font-size: 18px;
      font-weight: 400;
 }
 /* Mini Cart - Product Discount */
  #rcrmc-mini-cart .productPriceDiscount {
-     font-size: 16px;
+     font-size: 18px;
 }
 /* Mini Cart - Cart Subtotal */
  #rcrmc-mini-cart .rcrmc-mini-cart-subtotal {
-     font-size: 16px;
+     font-size: 18px;
      font-weight: 600;
 }
  #rcrmc-mini-cart a:first-child {
      color: #000000;
      font-weight: 600;
-     font-size: 16px;
+     font-size: 18px;
 }
  .rcrmc-mini-cart-line-total {
      font-weight: 600;
-     font-size: 16px;
+     font-size: 18px;
 }
  #rcrmc-mini-cart .rcrmc-mini-cart-status:empty {
      display: none;

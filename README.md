@@ -55,7 +55,7 @@ These enhancements are entirely optional and are not required for the standard t
 ## Compatibility
 
 - **Zen Cart:** Developed for Zen Cart 2.2.x and 2.3.
-- **Zen Cart 3.0 Beta:** The automatic sidebox installer is designed to support Zen Cart 3.0 Beta. Full template and installer compatibility is subject to testing.
+- **Zen Cart 3.0 :** The automatic sidebox installer is designed to support Zen Cart 3.0 . Full template and installer compatibility is subject to testing.
 - **PHP:** 8.2–8.5, subject to the requirements of your installed Zen Cart version.
 - **jQuery:** Version 3.7.1, bundled with the template.
 
@@ -124,7 +124,7 @@ The installer only initializes the layout when no Zen Modern sidebox records exi
 
 To review or customize your sidebox settings, navigate to **Tools > Layout Boxes Controller**.
 
-The automatic installer is designed for Zen Cart 2.2.x and 3.0 Beta and does not use `template_init.php`. Test the installer on your Zen Cart version before using it on a production website. If automatic setup does not run, configure your sideboxes manually through the Layout Boxes Controller.
+The automatic installer is designed for Zen Cart 2.2.x and 3.0  and does not use `template_init.php`. Test the installer on your Zen Cart version before using it on a production website. If automatic setup does not run, configure your sideboxes manually through the Layout Boxes Controller.
 
 ### Step 5 – Install Optional Features
 

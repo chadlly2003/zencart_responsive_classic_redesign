@@ -85,7 +85,7 @@ Download the latest Zen Modern release and extract the files to your local compu
 
 ### Step 2 – Upload the Template Files
 
-Upload the extracted storefront `includes` folder to the root directory of your Zen Cart installation, maintaining the existing directory structure.
+Upload the extracted `includes` and `images` folders to the root directory of your Zen Cart installation, maintaining the existing directory structure.
 
 The main template directory is:
 
@@ -103,6 +103,8 @@ Do not delete or replace the original Zen Cart template directories.
 4. Activate the template and allow the Template Selection page to reload.
 
 The initial setup is handled automatically on activation. If Zen Modern is already active, simply open **Tools > Template Selection** after uploading the files.
+
+During first-time sidebox setup, the default No Image picture is automatically changed to `no_image.jpg`. Existing custom image settings are preserved. If Zen Modern is already installed, you can change the picture under **Configuration > Images > Product And Category Image - No Image picture**.
 
 ### Step 4 – Install Optional Features
 
@@ -147,7 +149,7 @@ Always back up your customizations before updating the template.
 
 1. Back up your existing website files and database.
 2. Download and extract the latest Zen Modern release.
-3. Upload the updated storefront and admin files, maintaining the existing directory structure.
+3. Upload the updated storefront, images and admin files, maintaining the existing directory structure.
 4. Reapply any personal customizations as necessary.
 5. Update optional features separately, where applicable.
 6. Test your website before making the updated template available to customers.
@@ -170,7 +172,7 @@ Always back up your customizations before updating the template.
 
 7. Clear your browser and website cache, if applicable, and verify that your storefront is functioning correctly.
 
-**Important:** Do not remove original Zen Cart files or directories.
+**Important:** Do not remove original Zen Cart files or directories. If removing `images/no_image.jpg`, change the No Image picture setting first, as it applies to all templates.
 
 No database schema changes are required to install Zen Modern. Template-specific layout settings may remain in the database after removing the template files and will be preserved if the template is reinstalled.
 

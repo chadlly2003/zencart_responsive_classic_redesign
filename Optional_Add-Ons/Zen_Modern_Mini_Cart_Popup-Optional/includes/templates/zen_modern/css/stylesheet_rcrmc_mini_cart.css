@@ -247,13 +247,13 @@
 }
 /* Mini Cart - Cart Subtotal */
  #rcrmc-mini-cart .rcrmc-mini-cart-subtotal {
-     font-size: 17px;
+     font-size: 16px;
      font-weight: 600;
 }
  #rcrmc-mini-cart a:first-child {
      color: #000000;
      font-weight: 600;
-     font-size: 17px;
+     font-size: 16px;
 }
  .rcrmc-mini-cart-line-total {
      font-weight: 600;

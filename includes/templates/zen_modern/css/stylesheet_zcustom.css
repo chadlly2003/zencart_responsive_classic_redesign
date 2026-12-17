@@ -1,12 +1,13 @@
 body {
      margin: 0;
      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-     font-size: 12px;
-     line-height: 1.5;
+     font-size: 14px;
+     line-height: 1.55;
      min-height: 100vh;
      display: flex;
      flex-direction: column;
      color: #000000;
+     font-weight: 400;
 }
  html {
      overflow-x: hidden;
@@ -15,37 +16,50 @@ body {
      text-size-adjust: 100%;
 }
  h1 {
-     font-size: 21.6px;
-     line-height: 25px;
+     font-size: clamp(23px, 2.2vw, 26px);
+     line-height: 1.3;
      margin: 16px 0;
      color: #154dbc;
      text-decoration: none;
+     font-weight: 600;
+     letter-spacing: -0.02em;
 }
  h2 {
-     font-size: 16.8px;
+     font-size: 20px;
      margin: 16px 0;
      color: #000000;
+     font-weight: 600;
+     line-height: 1.35;
+     letter-spacing: -0.01em;
 }
  h3 {
      margin: 16px 0;
      color: #000000;
-     font-size: 15.6px;
+     font-size: 18px;
+     font-weight: 600;
+     line-height: 1.4;
 }
  h4 {
      margin: 16px 0;
-     font-size: 13.2px;
+     font-size: 15px;
+     font-weight: 600;
+     line-height: 1.4;
 }
  h5 {
      margin: 16px 0;
-     font-size: 13.2px;
+     font-size: 14px;
+     font-weight: 600;
+     line-height: 1.45;
 }
  h6 {
      margin: 16px 0;
-     font-size: 13.2px;
+     font-size: 13px;
+     font-weight: 600;
+     line-height: 1.45;
 }
  .biggerText {
-     font-size:0.9rem;
-     line-height: 160%;
+     font-size:15px;
+     line-height: 1.6;
 }
  p {
      padding: 0;
@@ -87,11 +101,11 @@ body {
 }
  #siteinfoCredits {
      text-align: center;
-     font-size: 10.8px;
+     font-size: 12px;
 }
  #siteinfoStatus {
      text-align: center;
-     font-size: 10.8px;
+     font-size: 12px;
 }
  .centeredContent, #cartEmptyText, #cartBoxGVButton, #cartBoxEmpty, #cartBoxVoucherBalance, .center, .cartQuantity, #cartBoxGVBalance, .productListing-data, .ratingRow, #reviewsInfoDefaultProductImage, #productReviewsDefaultProductImage {
      text-align: center;
@@ -109,7 +123,7 @@ body {
      text-align: center;
      vertical-align: top;
      padding: 1rem;
-     font-size: 19.2px;
+     font-size: 18px;
      cursor: pointer;
 }
  .back {
@@ -122,11 +136,11 @@ body {
      vertical-align: top;
 }
  .smallText{
-     font-size: 10.8px;
+     font-size: 12px;
 }
  code {
-     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-     font-size: 12px;
+     font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+     font-size: 13px;
 }
  select {
      width: 100%;
@@ -148,7 +162,7 @@ body {
      width: 100%;
      margin: 0;
      padding: 0;
-     font-size: 13.2px;
+     font-size: 14px;
      background: transparent;
      height: auto;
 }
@@ -197,7 +211,7 @@ body {
      margin: 10px 0;
 }
  #tagline {
-     font-size: 21.6px;
+     font-size: 22px;
      text-align: center;
      margin-top: 10px;
      display: none;
@@ -213,7 +227,7 @@ body {
      overflow: hidden;
 }
  #navCatTabs li {
-     font-size: 12px;
+     font-size: 13px;
      display: inline-block;
      margin-top: 0;
      border-left: 1px solid #05919f;
@@ -242,7 +256,7 @@ body {
      padding: 0;
 }
  #navEZPagesTop li {
-     font-size: 12px;
+     font-size: 13px;
      display: inline-block;
 }
  #navEZPagesTop li a {
@@ -257,7 +271,8 @@ body {
  #navBreadCrumb {
      margin: 0 0 1rem;
      padding: 0.5em;
-     font-size: 12px;
+     font-size: 13px;
+     line-height: 1.5;
 }
  #navSupp ul {
      display: flex;
@@ -268,7 +283,7 @@ body {
      justify-content: center;
 }
  #navSupp li {
-     font-size: 12px;
+     font-size: 13px;
      display: inline-block;
      margin-top: 0;
      margin-left: 0;
@@ -288,20 +303,22 @@ body {
      margin: 0;
      background: #dcdcdc;
      clear: both;
-     font-size: 10.8px;
+     font-size: 12px;
      text-align: center;
 }
  h2.centerBoxHeading, h3.rightBoxHeading, h3.leftBoxHeading {
-     font-size: 19.2px;
-     font-weight: normal;
+     font-size: 16px;
+     font-weight: 600;
+     line-height: 1.4;
 }
  .rightBoxContainer, .leftBoxContainer {
      margin-bottom: 1.5rem;
 }
  .sideBoxContent a {
      display: inline-block;
-     font-size: 13.2px;
+     font-size: 14px;
      text-decoration: underline;
+     font-weight: 400;
 }
  form[name="quick_find"] input.cssButton.submit_button.button.button_search, form[name="quick_find"] .cssButtonHover {
      margin-bottom: 0;
@@ -348,50 +365,52 @@ body {
      padding-right: 0;
 }
  .sideBoxContent .productPriceDiscount {
-     font-size: 15.6px;
+     font-size: 14px;
      margin-top: 3px;
 }
  .sideBoxContent .productSpecialPrice {
-     font-size: 14.4px;
+     font-size: 15px;
 }
  .productSalePrice {
      display: block;
      margin-top: 1rem;
      color: #000000;
+     font-weight: 600;
+     font-variant-numeric: tabular-nums;
 }
  .centerBoxContentsNew a {
      margin: 0;
-     font-size: 15.36px;
+     font-size: 15px;
      display: block;
      color: #333333;
 }
  .centerBoxContentsFeaturedCategories a {
      margin: 0;
-     font-size: 15.36px;
+     font-size: 15px;
      display: block;
      color: #333333;
 }
  .centerBoxContentsSpecials a {
      margin: 0;
-     font-size: 15.36px;
+     font-size: 15px;
      display: block;
      color: #333333;
 }
  .centerBoxContentsFeatured a {
      margin: 0;
-     font-size: 15.36px;
+     font-size: 15px;
      display: block;
      color: #333333;
 }
  .specialsListBoxContents a {
      margin: 0;
-     font-size: 15.36px;
+     font-size: 15px;
      display: block;
      color: #333333;
 }
  .centerBoxContentsAlsoPurch a {
      margin: 0;
-     font-size: 15.36px;
+     font-size: 15px;
      display: block;
      color: #333333;
 }
@@ -405,6 +424,8 @@ body {
      margin-top: 0;
      margin-bottom: 0;
      color: #900404;
+     font-size: 0.85em;
+     font-weight: 500;
 }
  .sideBoxContentItem .productBasePrice {
      text-align: center;
@@ -413,7 +434,7 @@ body {
      margin-bottom: 0;
 }
  #indexDefaultHeading {
-     font-weight: normal;
+     font-weight: 600;
 }
  h2.greeting {
      margin-bottom: 20px;
@@ -606,6 +627,8 @@ body {
  #searchHeading label {
      font-size: 16px;
      margin: 0;
+     font-size: 16px;
+     font-weight: 600;
 }
  #searchContent a {
      min-height: 44px;
@@ -665,7 +688,7 @@ body {
 }
  #myAccountPaymentInfo h3 {
      color: #000000;
-     font-weight: normal;
+     font-weight: 600;
      text-align: left;
 }
  #informationHeading {
@@ -717,8 +740,8 @@ body {
      color: #006400;
      height: auto;
      padding: 12px 20px;
-     font-size: 14.4px;
-     font-weight: normal;
+     font-size: 14px;
+     font-weight: 500;
      border: 1px solid #006400;
      width: 100%;
 }
@@ -745,6 +768,8 @@ body {
      text-align: left;
      border-bottom: 1px solid #cccccc;
      font-size: 16px;
+     font-weight: 600;
+     line-height: 1.4;
 }
  .welcome_note a {
      color: #2a4473;
@@ -752,35 +777,39 @@ body {
 }
  input.cssButtonHover {
      display: inline-block;
-     font-size: 14.4px;
+     font-size: 14px;
      text-decoration: none;
      appearance: none;
      cursor: pointer;
      border-radius: 0.25rem;
      width: 100%;
+     font-weight: 500;
 }
  .button, input.button {
      display: inline-block;
-     font-size: 14.4px;
+     font-size: 14px;
      text-decoration: none;
+     font-weight: 500;
 }
  input.submit_button {
-     font-size: 14.4px;
+     font-size: 14px;
      display: inline-block;
      border-radius: 0.25rem;
      width: 100%;
      appearance: none;
+     font-weight: 500;
 }
  input.submit_button:hover {
-     font-size: 14.4px;
+     font-size: 14px;
      display: inline-block;
      border-radius: 0.25rem;
      width: 100%;
+     font-weight: 500;
 }
  input.cssButton.submit_button.button.button_search {
      padding: 12px 20px;
-     font-size: 14.4px;
-     font-weight: normal;
+     font-size: 14px;
+     font-weight: 500;
      border: 1px solid #006400;
      width: 100%;
 }
@@ -789,7 +818,7 @@ body {
 }
  #manufacturers .submit_button {
      border-radius: 0.25rem;
-     font-size: 14.4px;
+     font-size: 14px;
      color: #ffffff;
      background-color: #ac171d;
      border-color: #ac171d;
@@ -805,7 +834,7 @@ body {
      color: #ffffff;
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 500;
 }
  .button_submit:hover {
      background-color: #ffffff;
@@ -814,7 +843,7 @@ body {
  .button_update {
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 500;
      background: #ac171d;
      border: 1px solid #ac171d;
      color: #ffffff;
@@ -826,7 +855,7 @@ body {
      appearance: none;
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 500;
 }
  img {
      max-width: 100%;
@@ -878,21 +907,27 @@ body {
 }
  .productSpecialPrice {
      color: #006400;
-     font-size: 21px;
+     font-size: 20px;
+     font-weight: 600;
+     font-variant-numeric: tabular-nums;
 }
  .normalprice {
      color: #000000;
      text-decoration: line-through;
+     font-weight: 400;
 }
  .productBasePrice {
      color: #000000;
      display: block;
      margin-bottom: 0;
+     font-weight: 600;
+     font-variant-numeric: tabular-nums;
 }
  .productSpecialPriceSale {
      color: #006400;
      text-decoration: line-through;
-     font-size: 21px;
+     font-size: 18px;
+     font-weight: 400;
 }
  form select {
      height: 48px;
@@ -971,6 +1006,7 @@ body {
      margin: 0;
      text-align: center;
      display: block;
+     font-size: 13px;
 }
  .welcome_note::before {
      content: "";
@@ -998,7 +1034,7 @@ body {
      margin: auto;
 }
  div[class^="col"] h2 {
-     font-weight: normal;
+     font-weight: 600;
 }
  .skip-link {
      position: absolute;
@@ -1173,7 +1209,7 @@ body {
      color:#9370DB;
 }
  label {
-     font-size: 14.4px;
+     font-size: 14px;
      font-weight: 400;
      line-height: 1.5;
      color: #000000;
@@ -1195,7 +1231,7 @@ body {
      color: #006400;
      background: transparent;
      text-align: center;
-     font-size: 10.8px;
+     font-size: 12px;
      font-weight: normal;
      margin-bottom: 1rem;
      margin-top: 1rem;
@@ -1212,7 +1248,7 @@ body {
      padding-right: 1.5rem;
 }
  .larger {
-     font-size: 13.2px;
+     font-size: 14px;
 }
  #navCategoryIcon, .buttonRow {
      margin: 0;
@@ -1235,10 +1271,11 @@ body {
      background: #ffffff;
      border-bottom: 1px solid #cccccc;
      color: #000000;
-     line-height: 25px;
+     line-height: 1.35;
      padding: 1.5rem 0 1rem;
      margin-bottom: 1rem;
-     font-size: 20.8px;
+     font-size: 20px;
+     font-weight: 600;
 }
  fieldset {
      padding: 0;
@@ -1308,7 +1345,7 @@ body {
      appearance: none;
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 500;
 }
  .button_continue_checkout:hover, .button_login:hover {
      background: #ffffff;
@@ -1355,7 +1392,7 @@ body {
      font-weight: normal;
 }
  span.button_back {
-     font-size: 12px;
+     font-size: 13px;
 }
  #searchDefault label {
      float: left;
@@ -1364,11 +1401,12 @@ body {
      text-align: left;
 }
  span.normal_button {
-     font-size: 14.4px;
+     font-size: 14px;
      padding: 12px 20px;
      border-radius: 0.25rem;
      display: flex;
      justify-content: center;
+     font-weight: 500;
 }
  input[type="search"] {
      height: 48px;
@@ -1388,7 +1426,7 @@ body {
      color: #ffffff;
      background-color: #0056b3;
      border: 1px solid #0056b3;
-     font-size: 14.4px;
+     font-size: 14px;
      border-radius: 0.25rem;
 }
  .button.button_back:hover {
@@ -1442,9 +1480,11 @@ body {
      display: block;
 }
  .list-price {
-     font-size: 16.8px;
+     font-size: 17px;
      color: #154dbc;
      text-decoration: none;
+     font-weight: 600;
+     font-variant-numeric: tabular-nums;
 }
  .current {
      background-color: #e6e6fa;
@@ -1458,11 +1498,12 @@ body {
      align-items: center;
 }
  .itemTitle {
-     font-weight: normal;
-     font-size: 16.8px;
+     font-weight: 600;
+     font-size: 16px;
      margin: 0;
      width: 100%;
      display: block;
+     line-height: 1.45;
 }
  .itemTitle a {
      text-decoration: none;
@@ -1514,7 +1555,8 @@ body {
 }
  .call-for-price-link a {
      color: #7a1db1;
-     font-size: 18px;
+     font-size: 16px;
+     font-weight: 600;
 }
  .button_add_selected {
      padding: 12px 20px;
@@ -1537,7 +1579,9 @@ body {
      display: none;
 }
  #productListing .product-base-price {
-     font-size: 16.8px;
+     font-size: 17px;
+     font-weight: 600;
+     font-variant-numeric: tabular-nums;
 }
  .productFreePrice {
      display: block;
@@ -1554,7 +1598,7 @@ body {
      padding-bottom: 1rem;
 }
  #productsListingListingBottomLinks a:nth-of-type(2), #productsListingListingTopLinks a:nth-of-type(2) {
-     font-size: 12px;
+     font-size: 13px;
      color: #000000;
 }
  .tabTable {
@@ -1617,7 +1661,7 @@ body {
      background: #f0f8ff;
      padding: 1rem;
      margin-bottom: 1rem;
-     font-size: 13.2px;
+     font-size: 14px;
 }
  textarea {
      padding: 0.375rem 0.75rem;
@@ -1642,7 +1686,7 @@ body {
      margin-bottom: 0;
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 500;
 }
  .button_send:hover {
      background: #ffffff;
@@ -1699,7 +1743,7 @@ body {
      color: #ffffff;
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 500;
 }
  .button_redeem:hover {
      background: #ffffff;
@@ -1757,8 +1801,8 @@ body {
      justify-content: center;
 }
  #productName {
-     font-weight: normal;
-     line-height: 27px;
+     font-weight: 600;
+     line-height: 1.3;
      text-align: left;
      color: #000000;
      border-bottom: 1px solid #6495ed;
@@ -1766,6 +1810,8 @@ body {
      padding-bottom: 1rem;
      margin-bottom: 3rem;
      padding-top: 1rem;
+     font-size: clamp(24px, 2.4vw, 28px);
+     letter-spacing: -0.02em;
 }
  #attribsOptionsText {
      margin-bottom: 10px;
@@ -1781,14 +1827,15 @@ body {
      width: auto;
 }
  h4.optionName {
-     font-size: 13.2px;
-     line-height: 1.5em;
+     font-size: 15px;
+     line-height: 1.45;
      margin: 0 0 0.5rem;
      padding: 0;
      clear: both;
      width: 100%;
      display: block;
      color: #761bc9;
+     font-weight: 600;
 }
  .attribImg {
      margin: 1rem 12px 1rem 0;
@@ -1810,6 +1857,8 @@ body {
      padding: 1rem 0;
      clear: both;
      margin: 2rem 0 1rem;
+     font-size: 15px;
+     line-height: 1.65;
 }
  .max-qty {
      margin-bottom: 10px;
@@ -1869,7 +1918,7 @@ body {
      color: #000000;
      padding: 10px 20px;
      cursor: pointer;
-     font-weight: normal;
+     font-weight: 500;
      background: #e9ecef;
      height: 48px;
      border: 1px solid #cccccc;
@@ -1895,7 +1944,8 @@ body {
 }
  #productReviewLink span.normal_button {
      padding: 0;
-     font-size: 19.2px;
+     font-size: 16px;
+     font-weight: 500;
 }
  .reviewCount {
      text-align: center;
@@ -1921,10 +1971,10 @@ body {
      background: #7a1bce;
      border-color: #7a1bce;
      color: #ffffff;
-     font-size: 18px;
+     font-size: 17px;
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 600;
      box-sizing: border-box;
      display: inline-block;
      margin: 0;
@@ -1969,7 +2019,8 @@ body {
      padding-top: 10px;
      display: block;
      margin-top: -20px;
-     font-size: 20px;
+     font-size: 16px;
+     font-weight: 500;
 }
  .border_content {
      border: 1px solid #cccccc;
@@ -1982,11 +2033,12 @@ body {
      border-radius: 5px;
 }
  #productPrices {
-     line-height: normal;
+     line-height: 1.4;
      text-align: left;
-     font-size: 18px;
+     font-size: 20px;
      margin: 10px 0 0;
-     font-weight: normal;
+     font-weight: 400;
+     font-variant-numeric: tabular-nums;
 }
  .centerBoxContentsAlsoPurch:hover {
      border-radius: 5px;
@@ -2018,15 +2070,15 @@ body {
      content: "";
      font-family: "Font Awesome 6 Free";
      vertical-align: inherit;
-     font-size: 20px;
-     font-weight: 900;
+     font-size: 16px;
+     font-weight: 500;
      color: #8a4514;
 }
  #alsoPurchased {
      margin-top: 2rem;
 }
  #productInfoLink {
-     font-size: 14.4px;
+     font-size: 14px;
 }
  #productInfoLink a {
      text-decoration: underline;
@@ -2049,6 +2101,8 @@ body {
      margin-left: 12px;
      margin-top: 0;
      margin-bottom: 0;
+     font-size: 14px;
+     line-height: 1.5;
 }
  #productAttributes input[type="text"] {
      margin-bottom: 0;
@@ -2092,7 +2146,7 @@ body {
      padding: 0.5rem;
 }
  #mediaManagerHeading {
-     font-weight: normal;
+     font-weight: 600;
      margin-top: 0;
 }
  .mediaTypeLink a {
@@ -2139,7 +2193,7 @@ body {
      color: #4b0082;
 }
  #reviewsDefault span.cssButton.normal_button.button.button_read_reviews {
-     font-size: 14.4px;
+     font-size: 14px;
      color: #154dbc;
      display: block;
      padding: 0;
@@ -2177,7 +2231,7 @@ body {
      display: inline-block;
 }
  #navEZPagesTOC {
-     font-size: 14.4px;
+     font-size: 14px;
 }
  .button_continue {
      background: #6a1bc1;
@@ -2185,7 +2239,7 @@ body {
      color: #ffffff;
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 500;
 }
  .button_continue:hover {
      background: #ffffff;
@@ -2299,11 +2353,11 @@ body {
      text-align: center;
      padding: 12px 20px;
      display: block;
-     font-size: 14.4px;
+     font-size: 14px;
 }
  #reviewsDefault #productReviewsDefaultHeading {
-     font-weight: normal;
-     line-height: 27px;
+     font-weight: 600;
+     line-height: 1.3;
      text-align: left;
      color: #000000;
      border-bottom: 1px solid #6495ed;
@@ -2323,7 +2377,7 @@ body {
 }
  .box_review_spacver span.normal_button {
      background-color: #ffd700;
-     font-size: 14.4px;
+     font-size: 14px;
      width: 100%;
      border: 1px solid #ffd700;
      color: #000000;
@@ -2332,7 +2386,7 @@ body {
 }
  .box_review_spacver span.normal_button:hover {
      background-color: #ffffff;
-     font-size: 14.4px;
+     font-size: 14px;
      width: 100%;
      color: #000000;
 }
@@ -2374,11 +2428,11 @@ body {
      background: none;
 }
  #indexCategoriesHeading {
-     font-weight: normal;
+     font-weight: 600;
      margin-top: 0;
 }
  .categoryListBoxContents a {
-     font-size: 14.4px;
+     font-size: 14px;
 }
  .categoryListBoxContents {
      text-align: center;
@@ -2405,7 +2459,7 @@ body {
      text-align: center;
 }
  #productListHeading {
-     font-weight: normal;
+     font-weight: 600;
      margin-top: 0;
 }
  #indexProductListCatDescription {
@@ -2419,7 +2473,7 @@ body {
  .button_create_account {
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 500;
      background: #ac171d;
      border: 1px solid #ac171d;
      color: #ffffff;
@@ -2429,10 +2483,11 @@ body {
      padding: 0;
      background: transparent;
      outline: none;
-     font-size: 22px;
+     font-size: 18px;
      min-height: 44px;
      min-width: 44px;
      align-items: center;
+     font-weight: 600;
 }
  .aligner_products span.button_sold_out, .aligner_products span.button_sold_out:hover {
      align-items: baseline;
@@ -2440,7 +2495,7 @@ body {
  .button_delete {
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 500;
      background: #ac171d;
      border: 1px solid #ac171d;
      color: #ffffff;
@@ -2449,7 +2504,7 @@ body {
      background: #ac171d;
      border: 1px solid #ac171d;
      color: #ffffff;
-     font-weight: normal;
+     font-weight: 500;
 }
  .button_delete:hover, .button_update:hover, .button_buy_now:hover, .button_create_account:hover, .button_cancel:hover {
      background: #ffffff;
@@ -2465,11 +2520,11 @@ body {
 }
  #productreviewsinfoBody .button_goto_prod_details {
      background: #006400;
-     font-size: 14.4px;
+     font-size: 14px;
      display: flex;
      align-items: center;
      padding: 12px 20px;
-     font-weight: normal;
+     font-weight: 500;
      border: 1px solid #006400;
      color: #ffffff;
 }
@@ -2478,7 +2533,8 @@ body {
      color: #006400;
 }
  .reviewligner span.normal_button {
-     font-size: 19.2px;
+     font-size: 16px;
+     font-weight: 500;
 }
  .button_send_a_gift_cert {
      background: #006400;
@@ -2502,8 +2558,8 @@ body {
      align-items: center;
 }
  #reviewsInfoDefaultHeading {
-     font-weight: normal;
-     line-height: 27px;
+     font-weight: 600;
+     line-height: 1.3;
      text-align: left;
      color: #000000;
      border-bottom: 1px solid #6495ed;
@@ -2565,10 +2621,10 @@ body {
  #orderstatusBody #myAccountShipInfo h3 {
      margin-bottom: 0;
      background: #ffffff;
-     font-weight: normal;
+     font-weight: 600;
      text-align: left;
      color: #7a1db1;
-     font-size: 20.8px;
+     font-size: 20px;
 }
  #pinfo-right #freeShippingIcon {
      margin-top: 0.5rem;
@@ -2605,7 +2661,7 @@ body {
 }
  #gvFaqDefaultSubHeading, #checkoutPayAddressDefaultAddress, #checkoutShipAddressDefaultAddress, #accountLinksWrapper h2, h2#addressBookDefaultPrimary {
      padding: 10px 10px 1rem 0;
-     font-weight: normal;
+     font-weight: 600;
      text-align: left;
      border-bottom: 1px solid #cccccc;
      margin-bottom: 1rem;
@@ -2614,7 +2670,7 @@ body {
 }
  #sendSpendWrapper h2 {
      padding: 10px 10px 1rem 0;
-     font-weight: normal;
+     font-weight: 600;
      text-align: left;
      border-bottom: 1px solid #cccccc;
      margin-bottom: 1rem;
@@ -2835,15 +2891,19 @@ body {
      text-align: right;
      line-height: 2.2em;
      padding: 10px 0 0;
-     font-size: 15.6px;
+     font-size: 17px;
      margin-bottom: 1rem;
+     font-weight: 600;
+     font-variant-numeric: tabular-nums;
 }
  .cartTotalDisplay {
      text-align: right;
-     font-size: 15.6px;
+     font-size: 16px;
      text-decoration: none;
      color: #000000;
      display: none;
+     font-weight: 600;
+     font-variant-numeric: tabular-nums;
 }
  .rowOdd {
      height: 1.5em;
@@ -2854,10 +2914,11 @@ body {
      vertical-align: top;
 }
  .cartProdTitle {
-     font-size: 14.4px;
+     font-size: 15px;
      color: #000000;
      display: flex;
      flex-direction: column;
+     font-weight: 500;
 }
  .cartProdTitle:hover {
      text-decoration: underline;
@@ -2923,7 +2984,8 @@ body {
  .cartUnitDisplay {
      text-align: center;
      color: #004d00;
-     font-size: 15.6px;
+     font-size: 16px;
+     font-variant-numeric: tabular-nums;
 }
  #scTotalHeading {
      display: none;
@@ -3019,10 +3081,10 @@ body {
      background: #ffffff;
      border-bottom: 1px solid #cccccc;
      color: #761bc9;
-     line-height: 25px;
+     line-height: 1.35;
      padding-bottom: 1rem;
      margin-bottom: 1rem;
-     font-size: 20.8px;
+     font-size: 20px;
      padding-top: 1rem;
 }
  #checkoutShippingContentChoose {
@@ -3121,7 +3183,7 @@ body {
      color: #ffffff;
      padding: 12px 20px;
      height: auto;
-     font-weight: normal;
+     font-weight: 500;
 }
  .button_confirm_order:hover {
      background: #fff;
@@ -3135,19 +3197,19 @@ body {
      display: list-item;
      padding: 0;
      margin-left: 2rem;
-     font-weight: normal;
+     font-weight: 600;
 }
  #checkoutConfirmDefault #checkoutConfirmDefaultShipmentTitle {
      display: list-item;
      padding: 0;
      margin-left: 2rem;
-     font-weight: normal;
+     font-weight: 600;
 }
  #checkoutConfirmDefault #checkoutConfirmDefaultHeadingCart {
      color: #000000;
      border-bottom: 1px solid #cccccc;
      padding-bottom: 1rem;
-     font-size: 20.8px;
+     font-size: 20px;
      padding-top:1rem;
 }
  #checkoutConfirmDefault .confirmorder {
@@ -3165,13 +3227,13 @@ body {
 }
  #checkoutConfirmDefaultHeadingComments {
      color: #154dbc;
-     font-size: 20.8px;
-     font-weight: normal;
+     font-size: 20px;
+     font-weight: 600;
 }
  #checkoutConfirmDefaultPayment, #checkoutConfirmDefaultShipment {
      color: #761bc9;
-     font-weight: normal;
-     font-size: 20.8px;
+     font-weight: 600;
+     font-size: 20px;
 }
  .amount {
      min-width: 6.5em;
@@ -3190,17 +3252,17 @@ body {
      display: none;
 }
  #myAccountShipInfo h3 {
-     font-weight: normal;
+     font-weight: 600;
      text-align: left;
      margin-bottom: 1rem;
 }
  #myAccountShipInfo h4 {
-     font-weight: normal;
+     font-weight: 600;
      text-align: left;
      margin-bottom: 0;
      background: #ffffff;
      color: #7a1db1;
-     font-size: 20.8px;
+     font-size: 20px;
 }
  #myAccountPaymentInfo div, #myAccountShipInfo div {
      padding: 1rem;
@@ -3221,10 +3283,10 @@ body {
 }
  #myAccountPaymentInfo h4 {
      background: #ffffff;
-     font-weight: normal;
+     font-weight: 600;
      text-align: left;
      color: #7a1db1;
-     font-size: 20.8px;
+     font-size: 20px;
      margin-bottom: 0;
 }
  #myAccountProducts {
@@ -3272,7 +3334,8 @@ body {
 }
  #reviewsWritePrice {
      text-align: center;
-     font-size: 18px;
+     font-size: 20px;
+     font-weight: 600;
 }
  #pinfo-left span.cssButton.normal_button, #pinfo-left span.normal_button:hover {
      display: block;
@@ -3285,8 +3348,8 @@ body {
      font-weight: normal;
 }
  #reviewsWriteHeading {
-     font-weight: normal;
-     line-height: 27px;
+     font-weight: 600;
+     line-height: 1.3;
      text-align: left;
      border-bottom: 1px solid #6495ed;
      margin-top: 1rem;
@@ -3399,13 +3462,13 @@ body {
      text-align: left;
      border-bottom: solid 1px #ccc;
      color: #154dbc;
-     font-size: 20.8px;
+     font-size: 20px;
      margin-bottom: 1rem;
      padding-bottom: 1rem;
      margin-top: 1.5rem;
      padding-top: 1rem;
-     line-height: 25px;
-     font-weight: normal;
+     line-height: 1.35;
+     font-weight: 600;
      background: transparent;
 }
  #shippingEstimatorContent .button_update {
@@ -3413,11 +3476,12 @@ body {
      margin: 0;
      display: flex;
      color: #8A2BE2;
-     font-size: 20.8px;
+     font-size: 16px;
      outline: none;
      text-align: left;
      border: none;
      background-color: #fff;
+     font-weight: 500;
 }
  #shippingEstimatorContent table {
      margin-top: 1rem;
@@ -3453,8 +3517,8 @@ body {
      padding-left: 0;
      padding-right: 0;
      margin-bottom: 0.5rem;
-     font-size: 19.2px;
-     font-weight: normal;
+     font-size: 18px;
+     font-weight: 600;
      width: 100%;
 }
  .bold {
@@ -3495,12 +3559,12 @@ body {
      background: #ffd700;
      border: 1px solid #ffd700;
      color: #000;
-     font-size: 14.4px;
+     font-size: 15px;
      display: inline-block;
      padding: 12px 20px;
      border-radius: 0.25rem;
      height: auto;
-     font-weight: normal;
+     font-weight: 600;
 }
  .cart-add input[type="submit"]:hover {
      background: #fff;
@@ -3519,7 +3583,7 @@ body {
      color: #900404;
 }
  #reviewsDefault .button_write_review {
-     font-size: 19.2px;
+     font-size: 16px;
      background: transparent;
      color: #8a4514;
      padding: 0;
@@ -3527,6 +3591,7 @@ body {
      min-width: 44px;
      align-content: center;
      align-items: center;
+     font-weight: 500;
 }
  .reviews_elementblock a {
      min-height: 44px;
@@ -3538,7 +3603,7 @@ body {
 }
  #reviewsDefault .button_read_reviewsHover {
      background: transparent;
-     font-size: 14.4px;
+     font-size: 14px;
      display: block;
      padding: 0;
      margin-top: 0;
@@ -3554,7 +3619,7 @@ body {
  #maintenanceDefaultMainContent {
      background: #dcdcdc;
      padding: 0.5rem;
-     font-size: 14px;
+     font-size: 15px;
      text-align: center;
 }
  #maintenanceDefault img {
@@ -3568,7 +3633,7 @@ body {
 }
  #productreviewsBody #reviewsDefault .button_read_reviewsHover {
      margin-top: 0;
-     font-size: 14.4px;
+     font-size: 14px;
      padding: 0;
 }
  #productDateAvailable {
@@ -3582,7 +3647,7 @@ body {
      align-content: center;
      border: solid 1px #4b0082;
      background: #4b0082;
-     font-weight: normal;
+     font-weight: 500;
      display: block;
      text-align: center;
 }
@@ -3626,8 +3691,9 @@ body {
      padding: 0;
      background: transparent;
      outline: none;
-     font-size: 22px;
+     font-size: 18px;
      border: none;
+     font-weight: 600;
 }
  #addressBookDefault .otherbuttuns {
      display: flex;
@@ -3786,12 +3852,13 @@ body {
 }
  .free-shipping-icon a {
      color: #7a1db1;
-     font-size: 18px;
+     font-size: 16px;
      display: flex;
      min-height: 44px;
      min-width: 44px;
      align-items: center;
      justify-content:center;
+     font-weight: 500;
 }
  #productListing .button_buy_now {
      margin-top:1rem;
@@ -3885,7 +3952,8 @@ body {
     }
      .button_search:hover {
          width: auto;
-         font-size: 14.4px;
+         font-size: 14px;
+         font-weight: 500;
     }
      .search_box_mobile form {
          display: flex;

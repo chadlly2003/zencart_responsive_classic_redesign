@@ -13,7 +13,7 @@
 <div class="centerColumn" id="ezPageDefault">
   <h1 id="ezPagesHeading"><?php echo $var_pageDetails->fields['pages_title']; ?></h1>
   <?php if (EZPAGES_SHOW_PREV_NEXT_BUTTONS == '2' && $counter > 1) { ?>
-    <?php if ($_SESSION['layoutType'] == 'mobile') { ?>
+    <?php if (($_SESSION['layoutType'] ?? 'default') === 'mobile') { ?>
       <div id="navEZPageNextPrev">
         <a href="<?php echo $prev_link; ?>"><i class="fa-solid fa-circle-chevron-left" title="<?php echo BUTTON_PREVIOUS_ALT; ?>"></i></a>
         <?php echo zen_back_link(); ?><i class="fa-solid fa-list" title="<?php echo BUTTON_VIEW_ALL_ALT; ?>"></i></a>

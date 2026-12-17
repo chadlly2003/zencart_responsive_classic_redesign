@@ -1,13 +1,13 @@
 <?php
 /**
- * Zen Modern V8.4 - automatic initial sidebox layout.
+ * Zen Modern V8.4 - automatic initial sidebox layout and default no-image picture.
  * Install in YOUR_ADMIN/includes/classes/observers/.
  * Intended for Zen Cart 2.2.x and 3.0.
  *
  * Activate Zen Modern using Admin > Tools > Template Selection.
  * The first visit to Template Selection with Zen Modern active seeds
  * its layout if no sidebox rows exist. Existing layouts are NEVER updated.
- * No core edits, SQL patch, configuration keys or new tables required.
+ * No core edits, manual SQL patch, new configuration keys or new tables required.
  */
 
 use Zencart\FileSystem\FileSystem;
@@ -124,6 +124,21 @@ class zcObserverZenModernSideboxes extends base
 
         if ($selects === []) {
             return;
+        }
+
+        // Set the bundled placeholder only during initial setup, and only
+        // when the store still uses Zen Cart's original default picture.
+        // Preserve custom image settings and do not change No Image Status.
+        $imageDir = defined('DIR_FS_CATALOG_IMAGES')
+            ? DIR_FS_CATALOG_IMAGES
+            : DIR_FS_CATALOG . 'images/';
+        if (is_file(rtrim($imageDir, '/\\') . '/no_image.jpg')) {
+            $db->Execute(
+                "UPDATE " . TABLE_CONFIGURATION .
+                " SET configuration_value = 'no_image.jpg', last_modified = NOW()" .
+                " WHERE configuration_key = 'PRODUCTS_IMAGE_NO_IMAGE'" .
+                " AND configuration_value = 'no_picture.gif'"
+            );
         }
 
         // Insert the initial layout in a single statement, with a second

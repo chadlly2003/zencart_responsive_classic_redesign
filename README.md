@@ -20,6 +20,8 @@ Zen Modern installs into its own template directory, preserving the original Zen
 
 - **Easy Installation:** Simple upload and activation through the Zen Cart Admin.
 
+- **Automatic Sidebox Setup:** Automatically applies the recommended Zen Modern sidebox layout on a new installation, without requiring a manual SQL patch. Existing Zen Modern sidebox settings are preserved.
+
 - **Upgrade-Friendly Structure:** Designed to minimize conflicts with future Zen Cart updates.
 
 - **Optional Enhancements:** Additional features can be installed individually according to your store's requirements.
@@ -53,6 +55,7 @@ These enhancements are entirely optional and are not required for the standard t
 ## Compatibility
 
 - **Zen Cart:** Developed for Zen Cart 2.2.x and 2.3.
+- **Zen Cart 3.0 Beta:** The automatic sidebox installer is designed to support Zen Cart 3.0 Beta. Full template and installer compatibility is subject to testing.
 - **PHP:** 8.2–8.5, subject to the requirements of your installed Zen Cart version.
 - **jQuery:** Version 3.7.1, bundled with the template.
 
@@ -84,11 +87,17 @@ Download the latest Zen Modern release and extract the files to your local compu
 
 ### Step 2 – Upload the Template Files
 
-Upload the extracted `includes` folder to the root directory of your Zen Cart installation, maintaining the existing directory structure.
+Upload the extracted storefront `includes` folder to the root directory of your Zen Cart installation, maintaining the existing directory structure.
 
 The main template directory is:
 
 `includes/templates/zen_modern/`
+
+Upload the supplied automatic sidebox installer to:
+
+`YOUR_ADMIN/includes/classes/observers/auto.zen_modern_sideboxes.php`
+
+Replace `YOUR_ADMIN` with the actual name of your Zen Cart Admin directory.
 
 Do not delete or replace the original Zen Cart template directories.
 
@@ -97,22 +106,25 @@ Do not delete or replace the original Zen Cart template directories.
 1. Log in to your Zen Cart Admin.
 2. Navigate to **Tools > Template Selection**.
 3. Select **Zen Modern**.
-4. Activate the template.
+4. Activate the template and allow the Template Selection page to reload.
 
-### Step 4 – Configure Layout Boxes
+If Zen Modern is already active, simply open **Tools > Template Selection** after uploading the installer.
 
-To apply the recommended Zen Modern demo sidebox layout:
+### Step 4 – Automatic Sidebox Setup
 
-1. Navigate to **Tools > Layout Boxes Controller** after activating Zen Modern. Make sure the Zen Modern sideboxes are listed before continuing.
-2. Back up your database.
-3. Navigate to **Tools > Install SQL Patches** and upload `installation/zen_modern_sideboxes.sql` from the extracted package.
-4. Return to **Tools > Layout Boxes Controller** to verify and customize the layout.
+On a new installation, the installer automatically registers the available sideboxes for Zen Modern and applies the recommended demo settings, including enabled status, column position and sort order.
 
-This optional SQL patch updates only the listed sideboxes already registered for Zen Modern, including their enabled status, position and sort order (including single-column settings). Unregistered sideboxes are skipped, and other templates and unlisted sideboxes are unchanged. Running the patch again resets the listed Zen Modern sideboxes to the recommended values, so do not run it during an upgrade if you want to retain your custom layout.
+- No manual SQL patch is required.
+- No core file modifications or database schema changes are required.
+- Custom database prefixes are supported.
+- Other templates remain unaffected.
+- Existing Zen Modern sidebox layouts are left unchanged.
 
-The patch does not use Template Init. It is designed for Zen Cart 2.x and 3.0 installations that retain the same layout boxes database columns. If the SQL patch tool is unavailable, use phpMyAdmin and adjust the table name for your database prefix. If the schema differs, configure the layout manually instead.
+The installer only initializes the layout when no Zen Modern sidebox records exist. If Zen Modern already has sidebox records, including those created by the Layout Boxes Controller, it will not reset or overwrite them.
 
-If you prefer your own sidebox layout, skip the SQL patch and configure it directly through the Layout Boxes Controller.
+To review or customize your sidebox settings, navigate to **Tools > Layout Boxes Controller**.
+
+The automatic installer is designed for Zen Cart 2.2.x and 3.0 Beta and does not use `template_init.php`. Test the installer on your Zen Cart version before using it on a production website. If automatic setup does not run, configure your sideboxes manually through the Layout Boxes Controller.
 
 ### Step 5 – Install Optional Features
 
@@ -157,10 +169,12 @@ Always back up your customizations before updating the template.
 
 1. Back up your existing website files and database.
 2. Download and extract the latest Zen Modern release.
-3. Upload the updated template files, maintaining the existing directory structure.
+3. Upload the updated storefront template files and supplied admin installer, maintaining the existing directory structure.
 4. Reapply any personal customizations as necessary.
 5. Update optional features separately, where applicable.
 6. Test your website before making the updated template available to customers.
+
+The automatic sidebox installer does not overwrite existing Zen Modern layout settings during an update.
 
 ---
 
@@ -176,13 +190,17 @@ Always back up your customizations before updating the template.
    - `includes/modules/zen_modern/`
    - `includes/languages/english/html_includes/zen_modern/`
 
-6. Remove any remaining Zen Modern-specific files supplied with the installation package, provided they are not used by another template or customization.
+6. Remove the automatic sidebox installer:
 
-7. Clear your browser and website cache, if applicable, and verify that your storefront is functioning correctly.
+   - `YOUR_ADMIN/includes/classes/observers/auto.zen_modern_sideboxes.php`
+
+7. Remove any remaining Zen Modern-specific files supplied with the installation package, provided they are not used by another template or customization.
+
+8. Clear your browser and website cache, if applicable, and verify that your storefront is functioning correctly.
 
 **Important:** Do not remove original Zen Cart files or directories.
 
-No database schema changes are required to install Zen Modern. Template-specific layout settings may remain in the database after removing the template files.
+No database schema changes are required to install Zen Modern. Template-specific layout settings may remain in the database after removing the template files and will be preserved if the template is reinstalled.
 
 ---
 

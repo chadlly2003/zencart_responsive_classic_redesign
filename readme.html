@@ -263,8 +263,7 @@
                 <strong>Upload the Template Files</strong>
 
                 <p>
-                    Upload the extracted <code>images</code> and
-                    <code>includes</code> folders to the root directory
+                    Upload the extracted <code>includes</code> folder to the root directory
                     of your Zen Cart installation, maintaining the
                     existing directory structure.
                 </p>
@@ -320,23 +319,6 @@
                     If the schema differs, configure the layout manually. For upgrades from an earlier release,
                     delete <code>includes/templates/zen_modern/template_init.php</code> if present.
                 </p>
-            </li>
-
-            <li>
-                <strong>Configure the No Image Placeholder (Optional)</strong>
-                <p>Zen Modern includes a custom placeholder for products without an assigned image.</p>
-                <ol>
-                    <li>Navigate to <strong>Configuration &gt; Images</strong> in Zen Cart Admin.</li>
-                    <li>Locate <strong>Product Image - No Image</strong>, if available in your version.</li>
-                    <li>Make a note of the existing filename.</li>
-                    <li>Change the filename to <code>rcr_no_picture.gif</code> and save your changes.</li>
-                </ol>
-                <code class="file-path">images/rcr_no_picture.gif</code>
-                <div class="note">
-                    This setting applies store-wide. The original Zen Cart placeholder,
-                    <code>images/no_picture.gif</code>, remains unchanged. Skip this step
-                    if you prefer to retain your existing placeholder.
-                </div>
             </li>
 
             <li>
@@ -657,12 +639,6 @@
             </li>
 
             <li>
-                If you configured the custom No Image placeholder, navigate to
-                <strong>Configuration &gt; Images &gt; Product Image - No Image</strong>
-                and restore the previous filename, typically <code>no_picture.gif</code>.
-            </li>
-
-            <li>
                 Remove the Zen Modern-specific directories supplied
                 with the installation package.
 
@@ -677,10 +653,6 @@
                 <code class="file-path">
                     includes/languages/english/html_includes/zen_modern/
                 </code>
-            </li>
-
-            <li>
-                Remove <code>images/rcr_no_picture.gif</code> only if it is no longer in use.
             </li>
 
             <li>

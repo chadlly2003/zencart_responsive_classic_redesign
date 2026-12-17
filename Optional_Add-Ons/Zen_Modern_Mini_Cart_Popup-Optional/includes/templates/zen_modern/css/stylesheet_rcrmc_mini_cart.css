@@ -111,6 +111,7 @@
      background: #7a1bce;
      border: 1px solid #7a1bce;
      color: #ffffff;
+   
 }
  #rcrmc-mini-cart .rcrmc-mini-cart-actions button:hover {
      background: #ffffff;
@@ -249,7 +250,7 @@
      font-size: 17px;
      font-weight: 600;
 }
- #rcrmc-mini-cart a {
+ #rcrmc-mini-cart a:first-child {
      color: #000000;
      font-weight: 600;
      font-size: 17px;

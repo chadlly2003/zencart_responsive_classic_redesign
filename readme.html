@@ -268,7 +268,7 @@
                 <strong>Upload the Template Files</strong>
 
                 <p>
-                    Upload the extracted <code>includes</code> folder to the root directory
+                    Upload the extracted <code>includes</code> and <code>images</code> folders to the root directory
                     of your Zen Cart installation, maintaining the
                     existing directory structure.
                 </p>
@@ -310,6 +310,14 @@
                     If Zen Modern is already active, simply open
                     <strong>Tools &gt; Template Selection</strong>
                     after uploading the files.
+                </p>
+
+                <p>
+                    During first-time sidebox setup, the default No Image picture
+                    is automatically changed to <code>no_image.jpg</code>.
+                    Existing custom image settings are preserved. If Zen Modern
+                    is already installed, you can change the picture under
+                    <strong>Configuration &gt; Images &gt; Product And Category Image - No Image picture</strong>.
                 </p>
             </li>
 
@@ -595,7 +603,7 @@
             <li>Download the latest Zen Modern release.</li>
 
             <li>
-                Upload the updated storefront and admin files while
+                Upload the updated storefront, images and admin files while
                 maintaining the existing directory structure.
             </li>
 
@@ -660,6 +668,8 @@
             Do not remove original Zen Cart files or directories.
             Only remove files specifically supplied with Zen Modern
             and its optional features.
+            If removing <code>images/no_image.jpg</code>, change the No Image
+            picture setting first, as it applies to all templates.
         </div>
 
         <p>

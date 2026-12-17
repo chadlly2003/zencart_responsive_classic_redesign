@@ -246,6 +246,11 @@
             template files or directories before installing Zen Modern.
         </div>
 
+        <p>
+            Developed for Zen Cart 2.2.x and 2.3.
+            Zen Cart 3.0 compatibility is subject to testing.
+        </p>
+
         <h2>Installation Instructions</h2>
 
         <ol>
@@ -274,15 +279,12 @@
                     includes/templates/zen_modern/
                 </code>
 
-                <p>Upload the supplied automatic sidebox installer to:</p>
-
-                <code class="file-path">
-                    YOUR_ADMIN/includes/classes/observers/auto.zen_modern_sideboxes.php
-                </code>
-
                 <p>
-                    Replace <code>YOUR_ADMIN</code> with the actual name
-                    of your Zen Cart Admin directory.
+                    Upload the supplied admin files to your existing
+                    Zen Cart Admin directory, maintaining the included
+                    directory structure. If the package uses
+                    <code>YOUR_ADMIN</code> as a placeholder, replace it
+                    with the actual name of your Admin directory.
                 </p>
             </li>
 
@@ -304,51 +306,10 @@
                 </p>
 
                 <p>
+                    The initial setup is handled automatically on activation.
                     If Zen Modern is already active, simply open
                     <strong>Tools &gt; Template Selection</strong>
-                    after uploading the installer.
-                </p>
-            </li>
-
-            <li>
-                <strong>Automatic Sidebox Setup</strong>
-
-                <p>
-                    On a new installation, the installer automatically
-                    registers the available Zen Modern sideboxes and
-                    applies the recommended demo layout, including their
-                    enabled status, column position and sort order.
-                </p>
-
-                <ul>
-                    <li>No manual SQL patch is required.</li>
-                    <li>No core file modifications or database schema changes are required.</li>
-                    <li>Custom database prefixes are supported.</li>
-                    <li>Other templates remain unaffected.</li>
-                    <li>Existing Zen Modern sidebox layouts are left unchanged.</li>
-                </ul>
-
-                <div class="note">
-                    The installer only runs when no Zen Modern sidebox
-                    records exist. If sidebox records have already been
-                    created, including through the Layout Boxes Controller,
-                    the installer will not reset or overwrite them.
-                </div>
-
-                <p>To review or customize the sidebox layout, navigate to:</p>
-
-                <code class="file-path">
-                    Tools &gt; Layout Boxes Controller
-                </code>
-
-                <p>
-                    The automatic installer is designed for Zen Cart 2.2.x
-                    and 3.0  and does not use
-                    <code>template_init.php</code>.
-                    Test compatibility on your Zen Cart version before
-                    installing on a production website. If automatic setup
-                    does not run, configure the sideboxes manually using
-                    the Layout Boxes Controller.
+                    after uploading the files.
                 </p>
             </li>
 
@@ -634,16 +595,8 @@
             <li>Download the latest Zen Modern release.</li>
 
             <li>
-                Upload the updated storefront template files and
-                supplied admin installer while maintaining the existing
-                directory structure.
-            </li>
-
-            <li>
-                If upgrading from a previous Zen Modern release that used
-                <code>includes/templates/zen_modern/template_init.php</code>,
-                remove that old Zen Modern-specific initialization file
-                if present.
+                Upload the updated storefront and admin files while
+                maintaining the existing directory structure.
             </li>
 
             <li>Restore or reapply your personal customizations.</li>
@@ -652,11 +605,6 @@
 
             <li>Test your storefront before completing the update.</li>
         </ol>
-
-        <div class="note">
-            The automatic sidebox installer preserves existing Zen Modern
-            layout settings during an update.
-        </div>
 
         <hr />
 
@@ -700,16 +648,8 @@
             </li>
 
             <li>
-                Remove the automatic sidebox installer:
-
-                <code class="file-path">
-                    YOUR_ADMIN/includes/classes/observers/auto.zen_modern_sideboxes.php
-                </code>
-            </li>
-
-            <li>
-                Remove any remaining Zen Modern-specific files
-                and image assets supplied with the template,
+                Remove any remaining Zen Modern-specific storefront
+                and admin files and image assets supplied with the template,
                 provided they are not used by another template.
             </li>
         </ol>

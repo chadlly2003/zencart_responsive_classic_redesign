@@ -6,13 +6,15 @@
 #rcrmc-mini-cart .rcrmc-mini-cart-item{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #eee; font-size: 14px;}
 #rcrmc-mini-cart .rcrmc-mini-cart-item img{width:64px;height:64px;object-fit:contain;flex:none; min-width: 64px;min-height: 64px;}
 #rcrmc-mini-cart .rcrmc-mini-cart-item small{display:block;color:#000000;margin-top:4px}
-#rcrmc-mini-cart .rcrmc-mini-cart-subtotal{text-align:right;font-weight:bold;margin:12px 0}
+#rcrmc-mini-cart .rcrmc-mini-cart-subtotal{text-align:right;font-weight:bold;margin:12px 0; font-size: 14px;}
 #rcrmc-mini-cart .rcrmc-mini-cart-actions{display:flex;gap:8px;font-size: 14px;}
 #rcrmc-mini-cart .rcrmc-mini-cart-actions>*{flex:1;text-align:center;padding:11px 8px;border-radius:0.25rem;cursor:pointer;font:inherit;text-decoration:none;box-sizing:border-box}
 #rcrmc-mini-cart .cartAttribsList {font-size:12px;}
 @media(max-width:767px){#rcrmc-mini-cart, #rcrmc-mini-cart-pending{top:50%;bottom:auto;left:50%;right:auto;transform:translate(-50%,-50%);width:calc(100% - 30px);max-width:380px;max-height:85dvh}}
+
 /* Hide Add to Cart success notification */
 .messageStackSuccess {display: none;}
+#rcrmc-mini-cart .productBasePrice {font-weight: bold;}
 #rcrmc-mini-cart .rcrmc-mini-cart-item small {font-size: 14px;}
 #rcrmc-mini-cart .rcrmc-mini-cart-actions button{background:#8b008b;border:1px solid #8b008b;color:#ffffff;min-height: 44px; min-width: 44px;}
 #rcrmc-mini-cart .rcrmc-mini-cart-actions button:hover {background:#ffffff;border:1px solid #8b008b;color:#8b008b;}

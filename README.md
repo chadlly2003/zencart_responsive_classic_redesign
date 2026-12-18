@@ -104,7 +104,7 @@ Do not delete or replace the original Zen Cart template directories.
 
 The initial setup is handled automatically on activation. If Zen Modern is already active, simply open **Tools > Template Selection** after uploading the files.
 
-During first-time sidebox setup, the default No Image picture is automatically changed to `no_image.jpg`. Existing custom image settings are preserved. If Zen Modern is already installed, you can change the picture under **Configuration > Images > Product And Category Image - No Image picture**.
+When Zen Modern is active and Template Selection is opened, the default No Image picture is changed to `no_image.jpg` if the image is present. Custom placeholders are preserved. You can also change the picture under **Configuration > Images > Product And Category Image - No Image picture**. Returning to Template Selection will reapply the bundled image if you have restored the original `no_picture.gif` setting.
 
 ### Step 4 – Install Optional Features
 
